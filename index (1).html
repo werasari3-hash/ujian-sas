@@ -1,0 +1,4050 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal LMS Ujian ASAS — Kelas IV</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    /* NAVBAR TOP */
+    .navbar {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .nav-user {
+      font-size: 13px;
+      background: rgba(255,255,255,0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-logout {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .container { max-width: 920px; margin: 20px auto; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 { margin: 0 0 10px 0; }
+    p { color: var(--muted); line-height: 1.5; margin-top: 0; }
+
+    /* FORM LOGIN */
+    .login-box { max-width: 480px; margin: 36px auto; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+    input[type="text"]:focus { outline: none; border-color: var(--primary); }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-success { background: var(--success); }
+    .btn-success:hover { background: #15803d; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-full { width: 100%; }
+    .hidden { display: none !important; }
+
+    /* DASHBOARD LMS GRID */
+    .welcome-banner {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .mapel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .mapel-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .mapel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .mapel-banner {
+      padding: 18px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .mapel-icon {
+      font-size: 32px;
+      background: rgba(255,255,255,0.22);
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mapel-body { padding: 16px 18px; flex-grow: 1; }
+    .mapel-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      gap: 12px;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .pill-pending { background: #fef3c7; color: #92400e; }
+    .pill-done { background: #dcfce7; color: #166534; }
+    .mapel-footer { padding: 0 18px 18px 18px; }
+
+    /* MODAL TOKEN */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .token-input {
+      text-align: center;
+      font-size: 22px !important;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin: 12px 0;
+    }
+
+    /* EXAM AREA */
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      background: #dbeafe;
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .timer {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .question-text {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+    .soal-gambar {
+      margin: 10px 0 18px 0;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .option-item:hover { border-color: var(--primary); background: #f8fafc; }
+    .option-item.selected { border-color: var(--primary); background: #eff6ff; font-weight: 600; }
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .option-item.selected .option-letter { background: var(--primary); color: #fff; }
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .grid-nomor {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .num-btn {
+      padding: 8px 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .num-btn.answered { background: #dcfce7; border-color: var(--success); color: #166534; }
+    .num-btn.active { border: 2px solid var(--primary); }
+
+    /* RESULT BOX */
+    .score-box {
+      text-align: center;
+      padding: 24px;
+      background: #f8fafc;
+      border-radius: 14px;
+      margin: 16px 0;
+    }
+    .score-number { font-size: 52px; font-weight: 800; color: var(--primary); }
+    .status-msg {
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .status-loading { background: #fef9c3; color: #854d0e; }
+    .status-ok { background: #dcfce7; color: #166534; }
+    .status-err { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="nav-brand">
+      <span>🎓</span>
+      <span>Portal LMS ASAS — Kelas IV</span>
+    </div>
+    <div id="nav-user-box" class="nav-user hidden">
+      <span id="nav-user-text"></span>
+      <button class="btn-logout" onclick="logoutSiswa()">Ganti Siswa</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- HALAMAN 1: LOGIN PORTAL LMS -->
+    <div id="view-login" class="card login-box">
+      <h2>Selamat Datang di Portal Ujian</h2>
+      <p>Silakan masuk menggunakan identitas Anda untuk mengakses daftar mata pelajaran ASAS Semester I.</p>
+      
+      <div class="form-group">
+        <label for="login-nama">Nama Lengkap Siswa</label>
+        <input type="text" id="login-nama" placeholder="Contoh: Ahmad Fauzi" />
+      </div>
+      <div class="form-group">
+        <label for="login-kelas">Kelas</label>
+        <input type="text" id="login-kelas" placeholder="Contoh: IV-A" />
+      </div>
+      <div class="form-group">
+        <label for="login-absen">Nomor Absen</label>
+        <input type="text" id="login-absen" placeholder="Contoh: 05" />
+      </div>
+      
+      <button class="btn btn-full" onclick="masukPortal()">Masuk ke Ruang Ujian &rarr;</button>
+    </div>
+
+    <!-- HALAMAN 2: DASHBOARD MATA PELAJARAN -->
+    <div id="view-dashboard" class="hidden">
+      <div class="welcome-banner">
+        <div>
+          <h2 id="dash-sapaan" style="color:#1e3a8a;">Halo, Siswa!</h2>
+          <p style="margin:0; color:#334155;">Pilih mata pelajaran sesuai jadwal hari ini. Masukkan <strong>Token Ujian</strong> yang diberikan oleh Bapak/Ibu Guru.</p>
+        </div>
+        <div style="background:#fff; padding:10px 16px; border-radius:10px; font-weight:700; color:#1e3a8a; font-size:14px;">
+          Tahun Ajaran 2026/2027
+        </div>
+      </div>
+
+      <div class="mapel-grid" id="mapel-grid"></div>
+    </div>
+
+    <!-- HALAMAN 3: RUANG UJIAN CBT -->
+    <div id="view-exam" class="hidden">
+      <div class="card">
+        <div class="exam-header">
+          <div>
+            <span class="badge" id="exam-mapel-badge">Mata Pelajaran</span>
+            <div style="font-size: 13px; color: var(--muted); margin-top: 6px;" id="exam-peserta-info"></div>
+          </div>
+          <div class="timer" id="timer-box">90:00</div>
+        </div>
+
+        <div style="font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 8px;" id="soal-counter">Soal 1 dari 35</div>
+        <div class="question-text" id="soal-teks">Memuat soal...</div>
+        <div id="soal-gambar-box" class="soal-gambar hidden"></div>
+        <div id="opsi-container"></div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-outline" id="btn-prev" onclick="gantiSoal(-1)">&larr; Sebelumnya</button>
+          <button class="btn" id="btn-next" onclick="gantiSoal(1)">Selanjutnya &rarr;</button>
+          <button class="btn btn-success hidden" id="btn-finish" onclick="konfirmasiSelesai()">Selesai & Kirim Nilai</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight: 600; font-size: 14px;">Navigasi Nomor Soal (Hijau = Sudah Dijawab):</div>
+        <div class="grid-nomor" id="grid-nomor"></div>
+      </div>
+    </div>
+
+    <!-- HALAMAN 4: HASIL UJIAN PER MAPEL -->
+    <div id="view-result" class="card hidden" style="max-width:560px; margin:20px auto;">
+      <div style="text-align:center;">
+        <span class="badge" id="res-mapel-badge">HASIL UJIAN</span>
+        <h2 style="margin-top:12px;">Ujian Telah Selesai!</h2>
+        <p id="res-identitas"></p>
+      </div>
+
+      <div class="score-box">
+        <div style="font-size:13px; font-weight:700; color:var(--muted);">NILAI PILIHAN GANDA</div>
+        <div class="score-number" id="res-nilai">0</div>
+        <div style="margin-top:8px; font-size:15px;">
+          Benar: <strong style="color:var(--success)" id="res-benar">0</strong> &nbsp;|&nbsp;
+          Salah: <strong style="color:var(--danger)" id="res-salah">0</strong>
+        </div>
+      </div>
+
+      <div id="status-kirim" class="status-msg status-loading">Sedang mengirim nilai ke server guru...</div>
+      <button id="btn-retry" class="btn btn-full hidden" style="margin-top:10px;" onclick="kirimDataKeGuru()">Kirim Ulang Nilai</button>
+      <button class="btn btn-outline btn-full" style="margin-top:12px;" onclick="kembaliKeDashboard()">&larr; Kembali ke Daftar Mata Pelajaran</button>
+    </div>
+  </div>
+
+  <!-- MODAL INPUT TOKEN -->
+  <div id="modal-token" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div style="font-size:36px; margin-bottom:6px;">🔐</div>
+      <h3 id="modal-mapel-title">Token Ujian</h3>
+      <p style="font-size:14px;">Masukkan kode token dari guru untuk mulai mengerjakan soal ini:</p>
+      <input type="text" id="input-token" class="token-input" placeholder="KODE TOKEN" />
+      <div id="token-error" style="color:var(--danger); font-size:13px; font-weight:600; margin-bottom:10px;" class="hidden">Token salah! Silakan cek kembali dengan guru.</div>
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="tutupModalToken()">Batal</button>
+        <button class="btn" style="flex:1;" onclick="verifikasiToken()">Mulai Ujian</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjEpaZnzs7gKT7bLil0Bqusqvt7RQlei7j4g4jZFrYd7Zavnjm9Nvg7_NcVGmtrdc/exec";
+  const BANK_MAPEL = [
+  {
+    "id": "paibp",
+    "nama": "PAIBP",
+    "judul": "Pendidikan Agama Islam & Budi Pekerti",
+    "ikon": "🕌",
+    "warna": "#059669",
+    "token": "PAI26",
+    "durasi": 90,
+    "soal": [
+      {
+        "tanya": "Akhlak terpuji kepada keluarga adalah perilaku ....",
+        "opsi": [
+          "kasar kepada saudara",
+          "hormat, sayang, dan membantu anggota keluarga",
+          "membantah semua nasihat orang tua",
+          "mengutamakan diri sendiri"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Keutamaan utama berbakti kepada keluarga dan menyayangi saudara dalam ajaran Islam adalah ....",
+        "opsi": [
+          "membuat kita sombong di hadapan teman",
+          "meraih rida Allah Swt dan menumbuhkan kasih sayang",
+          "mendapatkan pujian agar menjadi ketua kelas",
+          "menghindari tugas piket sekolah"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan ayat berikut!\nوَقَضٰى رَبُّكَ اَلَّا تَعْبُدُوْٓا اِلَّآ اِيَّاهُ وَبِالْوَالِدَيْنِ اِحْسٰنًاۗ\n\nMakna yang paling tepat dari potongan ayat di atas sebagai landasan akhlak kepada orang tua adalah ....",
+        "opsi": [
+          "berbakti kepada orang tua merupakan perintah Allah Swt",
+          "anak hanya wajib menghormati orang tua ketika diberi hadiah",
+          "orang tua harus selalu mengikuti keinginan anak",
+          "berbuat baik cukup dilakukan saat ada orang lain"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Berbakti kepada kedua orang tua dalam ajaran Islam dikenal dengan istilah ....",
+        "opsi": [
+          "ukhuwah",
+          "silaturahmi",
+          "birrul walidain",
+          "tawakal"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Ketika ibu sedang menyiapkan sarapan dan menyuruh Barli merapikan tempat tidurnya terlebih dahulu sebelum bermain. Sikap yang mencerminkan kepatuhan sekaligus kasih sayang kepada orang tua adalah ....",
+        "opsi": [
+          "langsung pergi ke rumah teman agar tidak terlambat bermain",
+          "menggerutu karena waktu bermain berkurang",
+          "merapikan tempat tidur dengan penuh semangat",
+          "meminta kakak yang mengerjakan agar cepat selesai"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Sepupu dari luar kota datang menginap di rumah untuk pertama kalinya. Sikap terbaik yang menunjukkan akhlak mulia kepada kerabat adalah ....",
+        "opsi": [
+          "mendiamkannya karena canggung",
+          "menyuruhnya membereskan kamarnya sendiri",
+          "memonopoli mainan kesayangan sepanjang hari",
+          "menyambutnya dengan ramah, dan mengajaknya berbincang"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Perhatikan gambar di bawah ini!\n(Gambar: Ayah baru pulang kerja dalam keadaan lelah dan melihat ruang tamu berantakan penuh mainan serta televisi menyala dengan volume keras).\n\nMelihat situasi seperti di atas, tindakan terpuji yang harus dilakukan anak adalah ....",
+        "opsi": [
+          "mengecilkan volume televisi, dan membereskan mainannya",
+          "membiarkan mainan berserakan",
+          "meminta ayah segera mengajaknya jalan-jalan",
+          "pergi ke kamar dan menutup pintu"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Kakak sedang belajar kelompok bersama teman-temannya di ruang tengah. Sikap yang paling tepat agar suasana rumah tetap nyaman dan tidak mengganggu kakak adalah ....",
+        "opsi": [
+          "berlari-lari sambil berteriak",
+          "mematikan lampu di ruang tengah",
+          "menyalakan musik dengan suara keras",
+          "berbicara pelan dan menjaga ketenangan"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Ketika orang tua sedang berbicara atau memberi nasihat, sikap yang paling tepat adalah ....",
+        "opsi": [
+          "memotong pembicaraan",
+          "mendengarkan dengan sopan",
+          "meninggalkan orang tua tanpa izin",
+          "bermain telepon genggam"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Kalimat berikut yang mencerminkan perkataan yang mulia dan sopan santun kepada orang tua ketika diingatkan untuk mengurangi waktu bermain gawai adalah ....",
+        "opsi": [
+          "“Sebentar lagi, Bu! Ibu jangan mengatur-atur terus!”",
+          "“Teman-teman saya saja boleh main lama, kenapa saya tidak?”",
+          "“Baik, Bu. Terima kasih sudah mengingatkan.”",
+          "“Nanti saja, Bu. Saya masih tanggung.”"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Cara menjaga nama baik keluarga di sekolah adalah ....",
+        "opsi": [
+          "melanggar aturan sekolah",
+          "mengejek teman agar dianggap hebat",
+          "berkata jujur, bersikap sopan, dan menaati peraturan",
+          "berkelahi ketika berbeda pendapat"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Iqbal mengetahui bahwa saudaranya melakukan kesalahan. Agar kehormatan keluarganya tetap terjaga, Iqbal sebaiknya ....",
+        "opsi": [
+          "menasihati saudaranya secara baik-baik",
+          "menyebarkan kesalahan saudaranya",
+          "merekam lalu mengunggahnya ke media sosial",
+          "membiarkan kesalahannya terus terjadi"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Keluarga Dino sering berbeda pendapat saat kegiatan akhir pekan. Tindakan yang paling tepat untuk menjaga keharmonisan adalah ....",
+        "opsi": [
+          "memaksa pendapat keluarga yang paling tua",
+          "bermusyawarah dan menghargai keputusan bersama",
+          "tidak berbicara satu sama lain",
+          "membatalkan semua kegiatan karena berbeda pendapat"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Menunaikan salat sunah selain salat lima waktu merupakan wujud rasa syukur dan cara mendekatkan diri kepada Allah Swt, karena ....",
+        "opsi": [
+          "salat sunah menggantikan kewajiban salat lima waktu",
+          "salat sunah menghapus semua kewajiban belajar di sekolah",
+          "salat sunah hanya boleh dilakukan oleh orang lanjut usia",
+          "salat sunah menambah pahala serta melengkapi salat wajib"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Perhatikan pernyataan berikut!\n“Salat sunah dikerjakan dengan ikhlas untuk mengharapkan rida Allah Swt bukan untuk dipamerkan kepada orang lain.”\n\nHal ini menunjukkan bahwa salat sunah berfungsi sebagai ....",
+        "opsi": [
+          "syarat sah berjualan di pasar",
+          "untuk meninggalkan salat wajib",
+          "kegiatan wajib yang hukumnya sama dengan salat wajib",
+          "cara untuk mendekatkan diri kepada Allah Swt"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Salat sunah rawatib adalah salat sunah yang dikerjakan pada waktu ....",
+        "opsi": [
+          "mengiringi salat fardu, sebelum atau sesudahnya",
+          "hanya pada malam hari",
+          "setiap hari setelah matahari terbenam saja",
+          "ketika terjadi gerhana"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Contoh salat sunah rawatib yang termasuk golongan rawatib mu’akkad adalah ....",
+        "opsi": [
+          "dua rakaat sebelum zuhur dan dua rakaat sesudah magrib",
+          "dua rakaat sebelum asar dan dua rakaat sebelum magrib",
+          "empat rakaat sebelum asar dan dua rakaat sebelum isya",
+          "enam rakaat setelah isya sebelum tidur"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Salat Duha dilaksanakan pada waktu ....",
+        "opsi": [
+          "setelah salat isya hingga tengah malam",
+          "setelah matahari terbit hingga mendekati waktu zuhur",
+          "sebelum waktu subuh",
+          "setelah waktu magrib"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Salat sunah tahajud dikerjakan pada waktu ....",
+        "opsi": [
+          "pagi hari setelah matahari terbit",
+          "ketika matahari tepat di atas kepala",
+          "siang sebelum zuhur",
+          "malam hari setelah tidur dan setelah salat isya"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Ketentuan jumlah rakaat minimal pada salat sunah rawatib maupun salat Duha dikerjakan adalah ....",
+        "opsi": [
+          "4 rakaat",
+          "3 rakaat",
+          "2 rakaat",
+          "1 rakaat"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Dino ingin melaksanakan salat Tahajud. Kegiatan yang paling tepat dilakukan adalah ....",
+        "opsi": [
+          "tidur terlebih dahulu, kemudian bangun pada malam hari untuk salat",
+          "melaksanakannya sebelum salat magrib",
+          "menunggu sampai matahari terbit",
+          "menggantikan salat isya dengan tahajud"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Iqbal akan melaksanakan salat Duha di sekolah. Agar ibadahnya tertib, ia sebaiknya ....",
+        "opsi": [
+          "melaksanakannya sebelum matahari terbit",
+          "memilih waktu pagi setelah matahari terbit",
+          "melaksanakannya setelah waktu zuhur",
+          "berbicara dengan teman ketika salat"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan gambar berikut!\nGerakan salat berdasarkan ilustrasi di atas yang dilakukan dengan punggung rata dan kedua tangan memegang lutut disebut ....",
+        "svg": "<svg width=\"240\" height=\"145\" viewBox=\"0 0 240 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"228\" height=\"133\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"45\" y=\"114\" width=\"150\" height=\"12\" rx=\"3\" fill=\"#0d9488\"/><line x1=\"145\" y1=\"74\" x2=\"145\" y2=\"114\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"145\" y1=\"114\" x2=\"132\" y2=\"114\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"92\" y1=\"68\" x2=\"145\" y2=\"74\" stroke=\"#2563eb\" stroke-width=\"12\" stroke-linecap=\"round\"/><line x1=\"104\" y1=\"72\" x2=\"143\" y2=\"92\" stroke=\"#f59e0b\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"76\" cy=\"68\" r=\"13\" fill=\"#fed7aa\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><path d=\"M64 64 Q76 52 88 64 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"120\" y=\"26\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Punggung Rata &amp; Tangan Memegang Lutut</text></svg>",
+        "opsi": [
+          "iktidal",
+          "sujud",
+          "rukuk",
+          "duduk tasyahud"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Agar terbiasa bangun pagi untuk salat subuh dan salat sunah, kebiasaan baik yang sebaiknya dilakukan pada malam hari adalah ....",
+        "opsi": [
+          "tidur larut malam",
+          "minum minuman berkafein tinggi",
+          "membiarkan alarm tidak dinyalakan",
+          "tidur lebih awal"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Sikap istiqamah dalam menunaikan salat sunah tampak pada perilaku ....",
+        "opsi": [
+          "salat Duha hanya ketika sedang ingin saja",
+          "berusaha membiasakan salat sunah dengan rutin",
+          "mengerjakan salat sunah hanya saat dilihat orang",
+          "meninggalkan salat sunah setiap kali ada tugas"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Faiza ingin membiasakan salat sunah, tetapi sering lupa karena terlalu asyik bermain. Cara terbaik agar ia lebih disiplin adalah ....",
+        "opsi": [
+          "berhenti melaksanakan salat sunah",
+          "menunggu sampai ada teman yang mengajak",
+          "membuat jadwal sederhana",
+          "mengerjakan salat sunah karena ingin hadiah"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Nabi Muhammad Saw menerima wahyu pertama ketika berada di ....",
+        "opsi": [
+          "Gua Tsur",
+          "Masjidil Haram",
+          "Gua Hira",
+          "Madinah"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Wahyu pertama yang diturunkan kepada Nabi Muhammad Saw adalah Q.S. al-‘Alaq ayat 1-5 yang diawali dengan kata اِقْرَأْ yang artinya ....",
+        "opsi": [
+          "berperanglah",
+          "berdaganglah",
+          "berhijrah",
+          "bacalah"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Perhatikan ayat berikut!\nاِقْرَأْ بِاسْمِ رَبِّكَ الَّذِيْ خَلَقَۚ\n\nPesan utama dari ayat tersebut bagi kehidupan seorang siswa adalah ....",
+        "opsi": [
+          "cukup membaca buku cerita saja",
+          "ilmu hanya diperlukan oleh orang dewasa",
+          "belajar hanya dilakukan menjelang ujian",
+          "membaca dan menuntut ilmu didasarkan pada keridaan Allah Swt"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Ketika menerima wahyu pertama, Nabi Muhammad Saw merasa sangat terkejut. Khadijah r.a kemudian menenangkan dan mendukung beliau. Sikap Khadijah menunjukkan ....",
+        "opsi": [
+          "kasih sayang, keteguhan dan dukungan",
+          "keinginan untuk menjadi terkenal",
+          "sikap tidak peduli terhadap suami",
+          "ketakutan untuk membantu orang lain"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Pada awal dakwah Rasulullah Saw di Mekkah, Beliau menghadapi penolakan dari kaum Quraisy. Sikap beliau dalam menghadapi tantangan tersebut adalah ....",
+        "opsi": [
+          "membalas hinaan dengan kekerasan",
+          "tetap sabar, teguh, dan bijaksana",
+          "berhenti menyampaikan kebenaran",
+          "memaksa semua orang untuk mengikuti beliau"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Salah satu sahabat yang masuk Islam pada masa awal dakwah Nabi Muhammad Saw (as-sabiqunal awwalun) adalah ....",
+        "opsi": [
+          "Khadijah binti Khuwailid",
+          "Umayyah bin Khalaf",
+          "Abu Lahab",
+          "Abu Jahal"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Dakwah secara sembunyi-sembunyi dilakukan pada masa awal Islam terutama untuk ....",
+        "opsi": [
+          "mengumpulkan pasukan untuk berperang",
+          "mencari kekayaan penduduk Mekkah",
+          "menghindari kewajiban menyampaikan agama",
+          "membina orang-orang terdekat secara bertahap"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Ketika Nabi Muhammad Saw mulai berdakwah secara terang-terangan, salah satu paman beliau yang menentang keras dan memusuhi dakwah Islam adalah ....",
+        "opsi": [
+          "Hamzah bin Abdul Muthalib",
+          "Abu Bakar ash-Shiddiq",
+          "Ali bin Abi Thalib",
+          "Abu Lahab"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Meneladani sikap gigih, jujur, sabar dan berani dari dakwah Nabi Muhammad Saw periode Mekkah di lingkungan sekolah dapat diwujudkan dengan cara ....",
+        "opsi": [
+          "memaksakan pendapat sendiri",
+          "berkata jujur saat sedang ujian",
+          "menyembunyikan kesalahan dengan berbohong",
+          "marah kepada guru ketika diberi nasihat"
+        ],
+        "kunci": 1
+      }
+    ]
+  },
+  {
+    "id": "pjok",
+    "nama": "PJOK",
+    "judul": "Pendidikan Jasmani, Olahraga & Kesehatan",
+    "ikon": "⚽",
+    "warna": "#ea580c",
+    "token": "PJOK26",
+    "durasi": 90,
+    "soal": [
+      {
+        "tanya": "Perbedaan utama antara gerakan lari cepat dan lari jogging terletak pada ....",
+        "opsi": [
+          "panjang langkah dan kecepatan",
+          "arah pandangan mata ke depan",
+          "posisi badan saat menyentuh garis",
+          "cara mengambil napas lewat hidung"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan gambar permainan lampu lalu lintas berikut!\n(Gambar: Siswa bersiap di garis start dan guru PJOK meniup peluit sambil mengangkat bendera warna hijau).\n\nJika guru meniup peluit dan mengangkat bendera hijau, variasi kecepatan gerak yang harus dilakukan siswa adalah ....",
+        "opsi": [
+          "berjalan pelan sambil berjinjit",
+          "berlari santai mundur ke belakang",
+          "melompat-lompat kecil di tempat",
+          "berlari cepat menuju garis finis"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Cara mendarat yang aman setelah melakukan gerakan melompat adalah ....",
+        "opsi": [
+          "mendarat memakai kedua ujung kaki dan lutut mengeper",
+          "mendarat memakai satu kaki dengan lutut tetap lurus",
+          "mendarat memakai tumit kaki sambil badan condong mundur",
+          "mendarat memakai telapak kaki dengan posisi badan kaku"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Dika dan teman-temannya bermain melewati rintangan berupa bilah bambu yang disusun rendah di tanah, lalu dilanjutkan dengan melompati lingkaran ban bekas yang jaraknya agak jauh. Variasi lompatan yang tepat untuk melewati kedua rintangan tersebut secara berurutan adalah ....",
+        "opsi": [
+          "melompat ke belakang lalu melompat ke atas",
+          "melompat ke atas lalu melompat ke depan",
+          "melompat ke depan lalu melompat ke samping",
+          "melompat ke samping lalu melompat ke belakang"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Tujuan utama melakukan pemanasan sebelum berolahraga adalah ....",
+        "opsi": [
+          "membuat tubuh cepat merasa lelah",
+          "menurunkan suhu tubuh secara perlahan",
+          "menyiapkan otot agar tidak cedera",
+          "menenangkan detak jantung yang kencang"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Perhatikan gambar gerakan pemanasan berikut!\nBagian tubuh utama yang dilatih kelenturannya melalui gerakan pada gambar tersebut adalah ....",
+        "svg": "<svg width=\"240\" height=\"145\" viewBox=\"0 0 240 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"228\" height=\"133\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"120\" cy=\"30\" r=\"12\" fill=\"#fed7aa\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"104\" y=\"45\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#2563eb\"/><polyline points=\"104,50 90,64 104,76\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><polyline points=\"136,50 150,64 136,76\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"112\" y1=\"81\" x2=\"112\" y2=\"122\" stroke=\"#1e3a8a\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"128\" y1=\"81\" x2=\"128\" y2=\"122\" stroke=\"#1e3a8a\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M84 74 Q120 88 156 74\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"4,3\"/><polygon points=\"156,74 148,70 150,79\" fill=\"#dc2626\"/><text x=\"120\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Gerakan Memutar Pinggang</text></svg>",
+        "opsi": [
+          "sendi pinggang dan punggung",
+          "otot leher dan bahu",
+          "otot betis dan pergelangan kaki",
+          "sendi siku dan pergelangan tangan"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Contoh gerak menekuk yang tepat dilakukan saat pendinginan adalah ....",
+        "opsi": [
+          "berlari kecil mengelilingi lapangan sekolah",
+          "memutar kedua lengan ke arah depan",
+          "duduk sambil menekuk lutut mencium lutut",
+          "melompat tinggi sambil bertepuk tangan"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Cara menangkap bola lambung yang benar adalah ....",
+        "opsi": [
+          "kedua tangan dijulurkan ke bawah membentuk mangkuk",
+          "kedua tangan diarahkan ke atas membentuk corong",
+          "kedua tangan dirapatkan lurus di depan dada",
+          "kedua tangan dibuka lebar di samping badan"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan gambar anak melempar bola berikut!\nBerdasarkan gambar tersebut, sikap tubuh dan arah lemparan bola mendatar yang benar adalah ....",
+        "svg": "<svg width=\"280\" height=\"120\" viewBox=\"0 0 280 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"268\" height=\"108\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"52\" cy=\"34\" r=\"10\" fill=\"#fed7aa\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"52\" y1=\"44\" x2=\"60\" y2=\"74\" stroke=\"#2563eb\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"56\" y1=\"52\" x2=\"84\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"74\" x2=\"46\" y2=\"100\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"74\" x2=\"74\" y2=\"100\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"94\" y1=\"52\" x2=\"184\" y2=\"52\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"186,52 176,47 176,57\" fill=\"#dc2626\"/><circle cx=\"198\" cy=\"52\" r=\"8\" fill=\"#f97316\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><circle cx=\"234\" cy=\"34\" r=\"10\" fill=\"#fed7aa\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"234\" y1=\"44\" x2=\"234\" y2=\"74\" stroke=\"#16a34a\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"52\" x2=\"210\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"74\" x2=\"224\" y2=\"100\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"74\" x2=\"244\" y2=\"100\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
+        "opsi": [
+          "badan tegak lurus dengan arah bola melambung tinggi",
+          "badan membungkuk ke bawah dengan arah bola memantul lantai",
+          "badan condong ke belakang dengan arah bola menyusur tanah",
+          "badan condong ke depan dengan arah bola lurus sejajar dada"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Rani dan Sari berlatih lempar tangkap bola secara berpasangan. Setiap kali Rani melempar bola dengan arah mendatar, bola tersebut selalu terlepas dari tangkapan Sari karena Sari memejamkan mata dan tangannya kaku. Penyebab bola gagal ditangkap dan cara memperbaikinya adalah ....",
+        "opsi": [
+          "lemparan terlalu pelan, sehingga Rani harus melempar lebih keras",
+          "jarak berdiri terlalu dekat, sehingga keduanya harus mundur jauh",
+          "pandangan tidak fokus dan tangan kaku, sehingga harus melihat bola dan melemaskan jari",
+          "ukuran bola terlalu besar, sehingga harus diganti dengan bola kertas"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Contoh kombinasi gerak dasar yang sering digunakan dalam permainan bola tangan modifikasi adalah ....",
+        "opsi": [
+          "berdiri tegak dan duduk bersila",
+          "berlari, melempar, dan menangkap",
+          "tidur telentang dan berguling pelan",
+          "membungkuk dan memutar kepala"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Dalam permainan \"Estafet Kelereng Sendok\", setiap siswa harus berjalan cepat sambil menjaga keseimbangan sendok di mulut, lalu di ujung lintasan siswa harus melompati rintangan tali sebelum memberikan sendok ke teman berikutnya. Kombinasi gerak dasar yang terdapat dalam permainan tersebut adalah ....",
+        "opsi": [
+          "berlari dan melempar bola",
+          "memutar badan dan mengayun",
+          "melompat dan menangkap bola",
+          "berjalan dan melompati rintangan"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Siswa kelas IV akan bermain lempar bola sasaran menggunakan kaleng bekas yang disusun tinggi. Namun, bola kasti yang tersedia terasa sangat keras dan dikhawatirkan dapat melukai teman jika terkena lemparan. Modifikasi alat yang paling tepat agar semua teman dapat bermain dengan aman adalah ....",
+        "opsi": [
+          "mengganti kaleng bekas dengan tumpukan batu bata",
+          "mengganti bola kasti dengan gulungan kertas yang dilakban",
+          "menambah jarak lemparan menjadi jauh ke ujung lapangan",
+          "mewajibkan semua pemain menutup mata saat melempar"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Pengertian dari variasi gerak dalam permainan adalah ....",
+        "opsi": [
+          "melakukan satu jenis gerakan dasar dengan berbagai cara",
+          "menggabungkan dua jenis gerakan berbeda dalam satu waktu",
+          "melakukan gerakan olahraga tanpa menggunakan alat bantu",
+          "mengulang gerakan yang sama secara terus-menerus di tempat"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan beberapa contoh aktivitas gerak berikut ini!\n1) Berlari pelan kemudian berubah menjadi lari cepat.\n2) Berlari cepat kemudian melompati peti lompat.\n3) Melompat ke depan, ke samping kanan, dan ke kiri.\n4) Berjalan santai sambil memantul-mantulkan bola basket.\n\nAktivitas yang termasuk contoh kombinasi gerak ditunjukkan oleh nomor ....",
+        "opsi": [
+          "(1) dan (2)",
+          "(1) dan (3)",
+          "(2) dan (4)",
+          "(3) dan (4)"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Tujuan utama melakukan variasi gerak berlari dengan mengubah arah dan tempo adalah ....",
+        "opsi": [
+          "menghemat tenaga agar tidak mudah berkeringat",
+          "mempercepat selesainya waktu permainan di lapangan",
+          "menjaga tubuh tetap diam di satu titik",
+          "mengecoh lawan agar tidak mudah tertangkap"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Bagian kaki yang digunakan untuk mengoper bola mendatar agar hasilnya akurat adalah ....",
+        "opsi": [
+          "punggung kaki bagian atas",
+          "telapak kaki bagian bawah",
+          "kaki bagian dalam",
+          "ujung jari kaki"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Perhatikan gambar teknik menendang bola berikut!\n(Gambar: Seorang siswa menendang bola dengan memutar pergelangan kaki ke luar sehingga perkenaan bola tepat pada sisi dalam kaki).\n\nBerdasarkan posisi perkenaan kaki pada gambar tersebut, bagian kaki yang digunakan anak untuk menendang bola adalah ....",
+        "opsi": [
+          "kaki bagian dalam",
+          "punggung kaki penuh",
+          "kaki bagian luar",
+          "tumit kaki belakang"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Dalam pertandingan sepak bola antar kelas, Dimas menggiring bola menuju gawang lawan. Tiba-tiba seorang pemain bertahan lawan menghadang tepat di depan Dimas, sementara rekan setim Dimas berdiri bebas di sisi kanan tanpa penjagaan. Teknik tendangan yang paling tepat dilakukan Dimas untuk mengoper bola ke rekannya adalah ....",
+        "opsi": [
+          "menendang keras dengan ujung kaki ke arah atas",
+          "menahan bola menggunakan telapak kaki di tempat",
+          "menendang bola menggunakan kaki bagian dalam ke arah kanan",
+          "menendang bola lurus ke depan dengan punggung kaki"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Contoh aktivitas fisik sehari-hari yang bermanfaat melatih daya tahan jantung adalah ....",
+        "opsi": [
+          "duduk membaca buku di perpustakaan sekolah",
+          "tidur siang di kamar setelah pulang sekolah",
+          "bersepeda santai mengelilingi taman setiap sore",
+          "berdiri tegak saat mengikuti upacara bendera"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Cara yang tepat untuk menghitung denyut nadi setelah berolahraga adalah ....",
+        "opsi": [
+          "menempelkan telapak tangan di bagian dahi selama satu menit",
+          "menekan pelan pergelangan tangan dengan ujung jari telunjuk dan jari tengah",
+          "memegang bagian siku lengan menggunakan ibu jari secara kuat",
+          "menempelkan punggung tangan pada bagian perut sebelah kiri"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan tabel hasil pengukuran denyut nadi tiga siswa sebelum dan sesudah berlari selama 5 menit berikut!\n• Ardi: Sebelum lari 75 kali/menit | Sesudah lari 115 kali/menit\n• Bagas: Sebelum lari 80 kali/menit | Sesudah lari 150 kali/menit\n• Candra: Sebelum lari 78 kali/menit | Sesudah lari 132 kali/menit\n\nBerdasarkan data tabel tersebut, kesimpulan yang tepat mengenai kemampuan daya tahan jantung ketiga siswa adalah ....",
+        "opsi": [
+          "daya tahan jantung Bagas paling baik karena kenaikan nadinya paling tinggi",
+          "semua siswa memiliki tingkat daya tahan jantung yang sama kuatnya",
+          "daya tahan jantung Candra paling lemah dibandingkan dengan teman lainnya",
+          "daya tahan jantung Ardi paling baik karena kenaikan nadinya paling stabil"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Contoh sikap kerja sama yang baik saat bermain dalam tim adalah ....",
+        "opsi": [
+          "menarik tali sekuat tenaga secara bersama-sama sesuai aba-aba",
+          "melepaskan pegangan tali saat merasa tangan mulai lelah",
+          "menarik tali ke arah yang berlawanan dengan teman satu tim",
+          "menyalahkan teman yang berdiri di barisan paling belakang"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan ilustrasi permainan bola berikut!\n(Gambar: Seorang pemain menggiring bola sambil melihat rekannya yang berlari di ruang kosong sambil melambaikan tangan meminta operan).\n\nBentuk komunikasi yang tepat dilakukan oleh pemain pada ilustrasi tersebut agar timnya berhasil mencetak angka adalah ....",
+        "opsi": [
+          "berteriak memanggil nama teman dan memberi isyarat tangan",
+          "diam saja sambil menundukkan kepala ke lantai",
+          "membuang bola keluar lapangan agar permainan berhenti",
+          "marah kepada teman karena tidak langsung merebut bola"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Saat berdiskusi menentukan strategi permainan gobak sodor, Riko ingin menjadi penjaga garis depan, tetapi Edo juga menginginkan posisi yang sama sehingga keduanya hampir bertengkar. Tindakan yang paling tepat dilakukan oleh tim tersebut adalah ....",
+        "opsi": [
+          "membatalkan pertandingan dan meninggalkan lapangan bersama",
+          "membiarkan Riko dan Edo bertengkar sampai ada yang menang",
+          "melakukan musyawarah atau undian secara adil untuk membagi peran",
+          "meminta guru mengganti seluruh anggota tim dengan kelas lain"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Perubahan fisik yang ditandai dengan bertambahnya ukuran tinggi dan berat badan disebut ....",
+        "opsi": [
+          "perkembangan",
+          "pertumbuhan",
+          "kedewasaan",
+          "kebugaran"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan beberapa contoh perubahan yang terjadi pada anak usia sekolah dasar berikut!\n1) Tinggi badan bertambah 5 sentimeter dalam satu tahun.\n2) Sudah mampu mengikat tali sepatu sendiri dengan rapi.\n3) Ukuran nomor sepatu berubah dari nomor 33 menjadi nomor 35.\n4) Mampu bekerja sama dan mengendalikan emosi saat kalah bermain.\n\nPerubahan yang termasuk ke dalam ciri perkembangan ditunjukkan oleh nomor ....",
+        "opsi": [
+          "(1) dan (2)",
+          "(1) dan (3)",
+          "(2) dan (4)",
+          "(3) dan (4)"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Faktor utama yang mendukung pertumbuhan dan perkembangan anak agar berjalan optimal adalah ....",
+        "opsi": [
+          "jarang berolahraga dan selalu bermain gawai di kamar",
+          "banyaknya mainan baru dan uang jajan setiap hari",
+          "sering begadang menonton televisi hingga larut malam",
+          "makanan bergizi dan istirahat yang cukup"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Contoh potensi bahaya yang sering ditemui di lingkungan sekolah adalah ....",
+        "opsi": [
+          "lantai teras kelas yang basah dan licin setelah hujan",
+          "rak buku perpustakaan yang tersusun rapi di sudut ruang",
+          "lapangan rumput yang bersih dan rata untuk bermain bola",
+          "tempat sampah tertutup yang diletakkan di depan kelas"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan gambar lingkungan sekolah berikut!\n(Gambar: Siswa-siswi sedang berlari di lintasan lari sekolah yang dipenuhi taburan batu kerikil kecil).\n\nBerdasarkan gambar tersebut, apa sumber bahaya di lintasan yang dapat membuat siswa terpeleset dan cedera saat berlari adalah ....",
+        "opsi": [
+          "garis lintasan putih yang dilukis lurus di tanah",
+          "batu kerikil kecil yang berserakan di lintasan lari",
+          "papan ring basket yang berdiri di pinggir lapangan",
+          "pepohonan hijau yang tumbuh di sekitar pagar sekolah"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Cara pencegahan bahaya yang tepat saat melihat kulit pisang di jalan adalah ....",
+        "opsi": [
+          "melompati kulit pisang tersebut sambil berlari kencang",
+          "membiarkan kulit pisang agar dibersihkan petugas kebersihan",
+          "mengambil kulit pisang tersebut dan membuangnya ke tempat sampah",
+          "menendang kulit pisang ke arah pintu kelas lain"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Contoh pasangan makanan sumber karbohidrat dan protein secara berurutan adalah ....",
+        "opsi": [
+          "bayam dan buah jeruk",
+          "nasi putih dan telur dadar",
+          "minyak goreng dan mentega",
+          "air putih dan buah semangka"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Fungsi utama zat gizi protein bagi tubuh anak dalam masa pertumbuhan adalah ....",
+        "opsi": [
+          "sebagai sumber cadangan lemak di bawah kulit",
+          "menjaga suhu tubuh agar tetap dingin saat cuaca panas",
+          "melancarkan proses pencernaan makanan di dalam usus",
+          "membantu membangun dan memperbaiki sel tubuh yang rusak"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Perhatikan daftar bahan makanan berikut!\n1) Ikan bandeng\n2) Nasi jagung\n3) Telur ayam\n4) Kentang rebus\n5) Tahu putih\n\nBahan makanan yang termasuk ke dalam kelompok sumber protein ditunjukkan oleh nomor ....",
+        "opsi": [
+          "(1), (2), dan (3)",
+          "(1), (3), dan (5)",
+          "(2), (3), dan (4)",
+          "(2), (4), dan (5)"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan empat pilihan menu makan siang berikut!\n• Menu 1: Nasi putih, mie instan goreng, kerupuk, dan teh manis.\n• Menu 2: Nasi merah, ikan bakar, sayur bayam, tempe goreng, dan buah pepaya.\n• Menu 3: Kentang goreng, sosis bakar, minuman bersoda, dan es krim.\n• Menu 4: Roti tawar, selai cokelat, biskuit manis, dan susu kental manis.\n\nMenu makan siang yang memenuhi prinsip gizi seimbang untuk mendukung kesehatan tubuh adalah ....",
+        "opsi": [
+          "Menu 1",
+          "Menu 2",
+          "Menu 3",
+          "Menu 4"
+        ],
+        "kunci": 1
+      }
+    ]
+  },
+  {
+    "id": "senibudaya",
+    "nama": "Seni Budaya",
+    "judul": "Seni Rupa dan Seni Musik",
+    "ikon": "🎨",
+    "warna": "#7c3aed",
+    "token": "SENI26",
+    "durasi": 90,
+    "soal": [
+      {
+        "tanya": "Unsur dasar seni rupa yang paling kecil dan menjadi awal mula pembuatan sebuah karya seni disebut ....",
+        "opsi": [
+          "garis",
+          "titik",
+          "bidang",
+          "warna"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan gambar berikut!\nKetiga garis tersebut digunakan untuk membuat berbagai karya seni rupa. Urutan jenis garis yang tepat berdasarkan gambar di atas adalah ....",
+        "svg": "<svg width=\"290\" height=\"125\" viewBox=\"0 0 290 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"278\" height=\"113\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"16\" y=\"32\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Gambar 1:</text><line x1=\"85\" y1=\"28\" x2=\"270\" y2=\"28\" stroke=\"#2563eb\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"16\" y=\"66\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Gambar 2:</text><path d=\"M85 62 Q100 48 115 62 T145 62 T175 62 T205 62 T235 62 T265 62\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"16\" y=\"100\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Gambar 3:</text><polyline points=\"85,102 105,86 125,102 145,86 165,102 185,86 205,102 225,86 245,102 265,86\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+        "opsi": [
+          "lurus, bergelombang, dan zig-zag",
+          "lengkung, lurus, dan bergelombang",
+          "zig-zag, bergelombang, dan lurus",
+          "bergelombang, zig-zag, dan lengkung"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Susunan unsur seni rupa agar terlihat sama berat antara bagian kanan dan kiri disebut ....",
+        "opsi": [
+          "keseimbangan",
+          "kesatuan",
+          "proporsi",
+          "irama"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Pada sebuah lukisan pemandangan yang didominasi warna hijau muda, di tengahnya terdapat sebuah bunga matahari besar berwarna kuning terang. Bunga matahari tersebut dalam prinsip desain seni rupa berfungsi sebagai ....",
+        "opsi": [
+          "kesatuan (unity)",
+          "keseimbangan (balance)",
+          "penekanan (center of interest)",
+          "irama (rhythm)"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Bidang geometris yang memiliki tiga sisi dan tiga sudut yang saling bertemu disebut ....",
+        "opsi": [
+          "persegi",
+          "lingkaran",
+          "segitiga",
+          "persegi panjang"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Perhatikan benda-benda berikut!\nKelompok benda yang memiliki bentuk geometris adalah ....",
+        "svg": "<svg width=\"290\" height=\"115\" viewBox=\"0 0 290 115\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"278\" height=\"103\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"45\" cy=\"52\" r=\"24\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"45,40 55,48 51,60 39,60 35,48\" fill=\"#1e293b\"/><text x=\"45\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Bola</text><circle cx=\"115\" cy=\"48\" r=\"9\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/><circle cx=\"115\" cy=\"33\" r=\"8\" fill=\"#f472b6\"/><circle cx=\"129\" cy=\"44\" r=\"8\" fill=\"#f472b6\"/><circle cx=\"124\" cy=\"60\" r=\"8\" fill=\"#f472b6\"/><circle cx=\"106\" cy=\"60\" r=\"8\" fill=\"#f472b6\"/><circle cx=\"101\" cy=\"44\" r=\"8\" fill=\"#f472b6\"/><text x=\"115\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Bunga</text><polygon points=\"185,24 162,74 208,74\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2\"/><rect x=\"158\" y=\"72\" width=\"54\" height=\"6\" rx=\"2\" fill=\"#ea580c\"/><text x=\"185\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Kerucut</text><path d=\"M250 26 Q272 48 250 74 Q228 48 250 26 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"250\" y1=\"28\" x2=\"250\" y2=\"78\" stroke=\"#15803d\" stroke-width=\"1.5\"/><text x=\"250\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Daun</text></svg>",
+        "opsi": [
+          "bola dan bunga",
+          "bola dan kerucut",
+          "bola dan daun",
+          "bunga dan daun"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Jika kita mencampurkan pewarna merah dan kuning secara merata, maka akan menghasilkan warna sekunder yaitu ....",
+        "opsi": [
+          "hijau",
+          "ungu",
+          "jingga",
+          "biru"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Siti ingin menggambarkan pengalaman suasana malam hari yang tenang saat ia berkemah. Kelompok warna yang paling cocok untuk mengekspresikan suasana malam tersebut adalah ....",
+        "opsi": [
+          "kuning terang, oranye, dan merah muda",
+          "biru tua, ungu tua, dan hitam",
+          "hijau muda, putih, dan merah menyala",
+          "cokelat muda, kuning, dan hijau tua"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Gambar awal berupa garis-garis tipis yang dibuat sebagai rancangan sebelum menggambar atau mewarnai dinamakan ....",
+        "opsi": [
+          "Ornamen",
+          "Lukisan",
+          "Sketsa",
+          "Poster"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Setelah selesai melukis pemandangan gunung, Budi merasa sangat senang dan bangga karena hasil karyanya tuntas. Ia kemudian mengamati kembali lukisannya dan merenungkan bagian yang masih kurang untuk diperbaiki pada kesempatan berikutnya.\n\nKegiatan yang dilakukan Budi merupakan contoh ....",
+        "opsi": [
+          "apresiasi",
+          "refleksi diri",
+          "evaluasi",
+          "kritik seni"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Siti melihat hasil gambarnya masih kurang rapi pada bagian warna langit yang keluar garis. Cara yang tepat untuk memperbaiki kekurangan karya tersebut adalah ....",
+        "opsi": [
+          "membuang gambarnya dan menangis",
+          "menyobek kertas bagian tersebut",
+          "meminta teman untuk mewarnainya",
+          "mewarnai ulang dengan hati-hati"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Sofi melihat lukisan bunga mawar milik Ola yang sangat rapi dengan perpaduan warna yang cerah. Kalimat apresiasi yang santun dari Sofi untuk Ola adalah ....",
+        "opsi": [
+          "\"Wah, lukisanmu bagus sekali, warnanya cerah dan sangat rapi!\"",
+          "\"Lukisanmu lumayan, tapi tetap lebih bagus lukisanku.\"",
+          "\"Biasa saja, semua orang juga bisa menggambar seperti itu.\"",
+          "\"Warnanya terlalu menyilaukan mata, aku tidak suka.\""
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Silvi membuat gambar pemandangan dengan banyak warna. Sedangkan Adiba membuat rumah dengan bentuk yang rapi dan garis yang jelas.\n\nPernyataan yang tepat tentang kedua karya tersebut adalah ....",
+        "opsi": [
+          "Karya Silvi menarik karena warnanya beragam sedangkan karya Adiba tidak menarik",
+          "Karya Silvi menarik karena garisnya rapi, sedangkan karya Adiba menarik karena warnanya",
+          "Karya Adiba menarik karena bentuk dan garisnya rapi sedangkan karya Silvi tidak menarik",
+          "Karya Silvi menarik karena warnanya beragam, dan karya Adiba menarik karena bentuk dan garis yang rapi"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Shakila ingin mewarnai gambar bunga dengan teknik gosok. Ia menginginkan hasil warna yang cerah, merata, dan tidak mudah luntur. Ia harus memilih alat mewarnai yang sesuai dengan teknik tersebut.\n\nAlat mewarnai yang sebaiknya digunakan Shakila adalah ....",
+        "opsi": [
+          "crayon",
+          "pensil warna",
+          "spidol",
+          "cat air"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan gambar berikut!\n(Gambar: Anisa sedang melukis pemandangan di atas kertas pada papan penyangga menggunakan palet cat air).\n\nAnisa sedang mewarnai gambar menggunakan cat air. Alat yang paling tepat untuk menyapukan cat air pada kertas adalah ....",
+        "opsi": [
+          "palet",
+          "pensil",
+          "spidol",
+          "kuas"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Perhatikan langkah-langkah berikut!\n1. Memberi warna pada gambar\n2. Menyiapkan kertas dan alat gambar\n3. Membuat sketsa gambar\n4. Merapikan hasil gambar\n\nUrutan yang benar dalam menggambar adalah ....",
+        "opsi": [
+          "2 – 3 – 1 – 4",
+          "1 – 2 – 4 – 3",
+          "3 – 1 – 2 – 4",
+          "4 – 3 – 2 – 1"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Dio ingin mewarnai gambarnya di buku gambar biasa yang tipis. Agar kertasnya tidak mudah sobek atau tembus pandang ke belakang, teknik pewarnaan yang paling tepat adalah menggunakan media kering yaitu ....",
+        "opsi": [
+          "cat air",
+          "cat minyak",
+          "tinta bak",
+          "pensil warna"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Perhatikan gambar berikut!\nApa perbedaan utama antara karya seni pada gambar A dan gambar B?",
+        "svg": "<svg width=\"290\" height=\"135\" viewBox=\"0 0 290 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"132\" height=\"123\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"72\" y=\"24\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">Gambar A (Karya 2D)</text><rect x=\"26\" y=\"34\" width=\"92\" height=\"72\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><polygon points=\"72,42 46,64 98,64\" fill=\"#ef4444\"/><rect x=\"52\" y=\"64\" width=\"40\" height=\"34\" fill=\"#facc15\"/><text x=\"72\" y=\"120\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">Lukisan Rumah Datar</text><rect x=\"152\" y=\"6\" width=\"132\" height=\"123\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"218\" y=\"24\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\">Gambar B (Karya 3D)</text><polygon points=\"205,44 182,66 228,66\" fill=\"#ef4444\"/><polygon points=\"205,44 228,66 250,58 227,36\" fill=\"#b91c1c\"/><rect x=\"186\" y=\"66\" width=\"38\" height=\"34\" fill=\"#f8fafc\" stroke=\"#475569\"/><polygon points=\"224,66 246,58 246,92 224,100\" fill=\"#cbd5e1\" stroke=\"#475569\"/><text x=\"218\" y=\"120\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">Maket Rumah Bervolume</text></svg>",
+        "opsi": [
+          "gambar A memiliki warna lebih banyak, sedangkan gambar B lebih sedikit",
+          "gambar A memiliki panjang dan lebar, sedangkan gambar B memiliki panjang, lebar dan volume",
+          "gambar A lebih besar, sedangkan gambar B lebih kecil",
+          "gambar A terbuat dari kertas, sedangkan gambar B terbuat dari kain"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Ani mengamati kerajinan tempat pensil berbahan bambu di ruang tamu. Tempat pensil tersebut memiliki rongga di dalamnya, dapat diisi barang dan diletakkan di atas meja. Berdasarkan hasil pengamatan Ani, tempat pensil tersebut tergolong karya ....",
+        "opsi": [
+          "dua dimensi karena terbuat dari kayu",
+          "tiga dimensi karena permukaannya licin",
+          "dua dimensi karena berfungsi sebagai hiasan",
+          "tiga dimensi karena memiliki volume"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Edo membuat sebuah karya berupa lukisan di atas kanvas datar. Karya yang dibuat Edo termasuk karya seni rupa dua dimensi karena ....",
+        "opsi": [
+          "memiliki isi dan volume",
+          "bisa dilihat dari segala arah",
+          "dibuat menggunakan tanah liat",
+          "hanya memiliki ukuran panjang dan lebar"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Bunyi yang memiliki getaran dan frekuensi yang teratur dalam sebuah musik disebut ....",
+        "opsi": [
+          "irama",
+          "nada",
+          "tempo",
+          "dinamika"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan gambar tangga nada berikut!\nDalam penulisan notasi angka sederhana, nada 5 (sol) akan dibunyikan lebih ... dibandingkan dengan nada 3 (mi).",
+        "svg": "<svg width=\"260\" height=\"115\" viewBox=\"0 0 260 115\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"248\" height=\"103\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"25\" y1=\"26\" x2=\"235\" y2=\"26\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"25\" y1=\"40\" x2=\"235\" y2=\"40\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"25\" y1=\"54\" x2=\"235\" y2=\"54\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"25\" y1=\"68\" x2=\"235\" y2=\"68\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"25\" y1=\"82\" x2=\"235\" y2=\"82\" stroke=\"#334155\" stroke-width=\"1.5\"/><ellipse cx=\"90\" cy=\"68\" rx=\"10\" ry=\"7\" fill=\"#1e293b\"/><text x=\"90\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">5 (Sol)</text><ellipse cx=\"170\" cy=\"82\" rx=\"10\" ry=\"7\" fill=\"#1e293b\"/><text x=\"170\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">3 (Mi)</text></svg>",
+        "opsi": [
+          "rendah",
+          "pelan",
+          "tinggi",
+          "pendek"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Saat pelajaran seni musik, siswa kelas IV diminta mengiringi sebuah lagu dengan alat musik yang menghasilkan irama tanpa memainkan nada. Alat musik manakah yang paling tepat digunakan untuk kegiatan tersebut?",
+        "opsi": [
+          "seruling dan pianika",
+          "gitar dan biola",
+          "drum dan kendang",
+          "angklung dan recorder"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Ketika menyanyikan lagu, Elgio bertepuk tangan mengikuti irama dengan hitungan 1–2–3–4 secara berulang. Pola irama yang dilakukan Elgio menunjukkan birama ....",
+        "opsi": [
+          "2/4",
+          "3/4",
+          "4/4",
+          "5/4"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Setelah kelompok Rafka tampil menyanyikan sebuah lagu di depan kelas, guru meminta siswa memberikan tanggapan terhadap penampilan tersebut. Rafka menyanyi dengan suara jelas, tetapi temponya terlalu cepat.\n\nUngkapan umpan balik yang tepat adalah ....",
+        "opsi": [
+          "Penampilan kalian sangat bagus dan tidak perlu diperbaiki",
+          "Suara kalian sudah nyaring, tetapi tempo lagu perlu disesuaikan",
+          "Kalian harus mengganti lagu dengan lagu yang lebih mudah",
+          "Penampilan kalian kurang menarik karena temponya terlalu cepat"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Lagu \"Hari Merdeka\" dinyanyikan dengan cepat, tegas, dan penuh semangat. Maka tanda tempo yang tepat untuk menyanyikan lagu tersebut adalah ....",
+        "opsi": [
+          "Largo",
+          "Grave",
+          "Moderato",
+          "Allegro"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Saat Susi bernyanyi, kata-kata dalam lirik lagunya kurang terdengar jelas pengucapannya sehingga penonton bingung. Teknik vokal yang perlu ditingkatkan oleh Susi adalah ....",
+        "opsi": [
+          "artikulasi",
+          "resonansi",
+          "intonasi",
+          "harmonisasi"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan pola irama berikut!\n• Bagian 1: 2 kali tepuk tangan\n• Bagian 2: 1 kali hentak kaki\n• Bagian 3: 1 kali tepuk paha\n• Bagian 4: 2 kali tepuk paha\n\nKelompok siswa akan memperagakan pola gerakan tersebut secara berurutan. Urutan gerakan yang paling sesuai adalah ....",
+        "opsi": [
+          "tepuk tangan – dua hentakan kaki – tepuk paha – tepuk tangan",
+          "dua hentakan kaki – tepuk tangan – dua tepukan tangan – tepuk paha",
+          "dua tepukan tangan – hentak kaki – tepuk paha – dua tepukan paha",
+          "dua tepukan paha – hentak kaki – tepuk tangan – dua tepukan tangan"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Perhatikan gambar berikut!\n• Gambar A (Alat Musik Ritmis): Drum dan Simbal\n• Gambar B (Alat Musik Melodis): Gitar dan Rekorder/Seruling\n\nManakah pernyataan yang paling tepat tentang alat musik ritmis dan melodis pada gambar di atas?",
+        "opsi": [
+          "gambar A dan gambar B sama-sama menghasilkan nada",
+          "gambar A menghasilkan nada sedangkan gambar B menghasilkan musik berirama",
+          "gambar A dan gambar B sama-sama menghasilkan bunyi berirama",
+          "gambar A menghasilkan musik berirama sedangkan gambar B menghasilkan nada"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Alat musik tradisional ini terbuat dari perunggu. Jika dipukul pada bagian tengahnya, ia akan menghasilkan bunyi yang panjang, nyaring, dan bergaung kuat. Alat musik yang dimaksud adalah ....",
+        "opsi": [
+          "Goong",
+          "Angklung",
+          "Kastanet",
+          "Harmonika"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Saat pelajaran musik, Abinaya diminta memainkan alat musik pianika untuk mengiringi lagu. Agar pianika menghasilkan bunyi, Abinaya harus melakukan cara yang tepat, yaitu ....",
+        "opsi": [
+          "dipukul menggunakan stik",
+          "dipetik menggunakan jari",
+          "ditiup sambil menekan tuts",
+          "digoyangkan ke kanan dan kiri"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Alat musik ritmis marakas (shaker) umumnya dimainkan untuk mengiringi lagu dengan cara ....",
+        "opsi": [
+          "dipukul",
+          "dipetik",
+          "ditiup",
+          "digoyangkan"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Saat bermain gitar, suara yang dihasilkan Alfin terdengar kurang nyaring. Setelah diperhatikan, ternyata Alfin memetik senar gitar terlalu pelan.\n\nApa yang sebaiknya dilakukan Alfin agar suara gitar terdengar lebih jelas?",
+        "opsi": [
+          "memetik senar dengan kekuatan yang cukup dan tepat",
+          "memukul badan gitar dengan keras dan kencang",
+          "menutup lubang suara gitar dengan tangan",
+          "memegang kuat senar gitar agar tidak bergetar"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Alfin memiliki gitar akustik di rumah. Agar gitarnya tetap awet, tempat penyimpanan yang paling tepat adalah ....",
+        "opsi": [
+          "diletakkan di lantai teras rumah yang terkena hujan",
+          "digantung pada stand gitar di ruangan kering",
+          "ditumpuk bersama barang-barang berat di gudang",
+          "disimpan di dekat kompor dapur yang panas"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Membersihkan alat musik secara rutin bertujuan untuk ....",
+        "opsi": [
+          "menjaga keawetan, kebersihan, serta kualitas suara alat musik",
+          "mengubah nada dasar alat musik agar terdengar lebih nyaring",
+          "mempercepat proses belajar dan penguasaan teknik bermain bagi pemula",
+          "menghilangkan kebutuhan untuk menyetem (tuning) alat musik secara berkala"
+        ],
+        "kunci": 0
+      }
+    ]
+  },
+  {
+    "id": "pancasila",
+    "nama": "Pendidikan Pancasila",
+    "judul": "Pendidikan Pancasila Kelas IV",
+    "ikon": "🇮🇩",
+    "warna": "#dc2626",
+    "token": "PKN26",
+    "durasi": 90,
+    "soal": [
+      {
+        "tanya": "Keluarga Raka baru saja pindah rumah ke kompleks perumahan yang baru. Saat bertemu dengan tetangga di depan rumah, sikap yang benar dilakukan Raka untuk memperkenalkan identitas dirinya adalah ....",
+        "opsi": [
+          "menundukkan kepala dan langsung masuk ke dalam rumah tanpa menyapa.",
+          "berteriak menyebutkan nama dari kejauhan sambil berlari.",
+          "menunggu tetangga bertanya terlebih dahulu sambil bersikap acuh tak acuh.",
+          "tersenyum ramah, mengucapkan salam, menyebutkan nama lengkap serta alamat rumah baru."
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Setiap warga baru yang tinggal di suatu lingkungan RT wajib melaporkan identitas dirinya seperti Kartu Keluarga (KK) dan KTP kepada Ketua RT. Pentingnya pendataan identitas warga bagi pengurus lingkungan adalah untuk ....",
+        "opsi": [
+          "mengetahui jumlah penduduk dan memudahkan pelayanan serta menjaga keamanan lingkungan.",
+          "membedakan warga yang kaya dan warga yang kurang mampu di lingkungan tersebut.",
+          "melarang warga dari suku lain untuk tinggal di lingkungan RT tersebut.",
+          "menentukan siapa saja yang boleh menggunakan jalan umum di perumahan."
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Di lingkungan tempat tinggal Dira, terdapat warga yang menganut berbagai agama seperti Islam, Kristen, Katolik, Hindu, Buddha, dan Konghucu. Ketika tetangga yang berbeda agama sedang merayakan hari besar keagamaannya, sikap menghargai keragaman agama yang tepat adalah ....",
+        "opsi": [
+          "membunyikan petasan dengan keras di depan rumah tetangga yang sedang beribadah.",
+          "ikut melaksanakan tata cara ibadah agama tetangga tersebut.",
+          "menjaga ketenangan lingkungan dan mengucapkan selamat dengan penuh rasa hormat.",
+          "mengajak teman-teman bermain di halaman tempat ibadah mereka saat acara berlangsung."
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Perhatikan ilustrasi keragaman identitas daerah (Rumah Gadang & pakaian adat Minangkabau, Rumah Joglo & kebaya/beskap Jawa, serta Candi Bentar & pakaian adat Bali)!\n\nBerdasarkan keragaman budaya Nusantara tersebut, keragaman identitas yang ditunjukkan adalah ....",
+        "opsi": [
+          "keragaman identitas berdasarkan jenis pekerjaan dan hobi.",
+          "keragaman identitas berdasarkan agama dan tempat ibadah.",
+          "keragaman identitas berdasarkan tingkat pendidikan dan usia.",
+          "keragaman identitas berdasarkan budaya, pakaian adat, dan rumah adat daerah."
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Perhatikan tabel keragaman suku bangsa dan daerah asalnya yang disusun secara acak berikut ini!\n\n1. Suku Sunda   | A. Sumatera Utara\n2. Suku Minangkabau | B. Sulawesi Selatan\n3. Suku Batak   | C. Jawa Barat\n4. Suku Bugis   | D. Sumatera Barat\n\nPasangan nama suku bangsa dan daerah asalnya yang paling tepat berdasarkan tabel tersebut adalah ....",
+        "opsi": [
+          "1 - A, 2 - B, 3 - C, 4 - D",
+          "1 - B, 2 - D, 3 - A, 4 - C",
+          "1 - C, 2 - D, 3 - A, 4 - B",
+          "1 - D, 2 - A, 3 - B, 4 - C"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Masyarakat Indonesia terdiri atas beragam suku, bahasa, agama, dan budaya. Apabila setiap warga saling menghargai keberagaman identitas tersebut, manfaat utama yang akan dirasakan dalam kehidupan bermasyarakat adalah ....",
+        "opsi": [
+          "munculnya persaingan antarbudaya untuk menentukan budaya terbaik.",
+          "terciptanya kehidupan yang rukun, damai, dan mempererat persatuan bangsa.",
+          "hilangnya ciri khas budaya masing-masing daerah di Indonesia.",
+          "berkurangnya kegiatan gotong royong di lingkungan masyarakat."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Dalam kehidupan bermasyarakat yang beragam, kita perlu menumbuhkan sikap saling menghormati, menghargai, dan menerima perbedaan suku, agama, maupun pendapat orang lain tanpa membeda-bedakan. Istilah yang tepat untuk menggambarkan sikap tersebut adalah ....",
+        "opsi": [
+          "egoisme",
+          "diskriminasi",
+          "toleransi",
+          "individualisme"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Kelas IV kedatangan murid baru bernama Wayan yang berasal dari Bali. Saat berbicara bahasa Indonesia, logat daerah Wayan terdengar berbeda dari teman-temannya yang berasal dari Jawa Barat. Sikap baik yang seharusnya kamu terapkan dalam menghadapi perbedaan identitas kedaerahan tersebut adalah ....",
+        "opsi": [
+          "menirukan logat bicara Wayan untuk bahan tertawaan di kelas.",
+          "berteman baik dengan Wayan, mendengarkannya dengan sopan, dan saling belajar budaya daerah.",
+          "menjauhi Wayan karena dianggap tidak sama dengan teman-teman lainnya.",
+          "meminta Wayan untuk tidak berbicara selama berada di dalam kelas."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan perbandingan perangkat desa dan kelurahan berikut ini!\n• Kepala Desa: Wilayah kerja Desa (kabupaten), dipilih langsung oleh rakyat melalui Pilkades, bukan PNS.\n• Lurah: Wilayah kerja Kelurahan (kota/perkotaan), diangkat oleh Bupati/Wali Kota atas usul Camat, berstatus Pegawai Negeri Sipil (PNS).\n\nBerdasarkan informasi tersebut, ciri utama dari seorang lurah adalah ....",
+        "opsi": [
+          "Lurah dipilih langsung oleh warga desa setiap 6 tahun sekali.",
+          "Lurah dibantu oleh Badan Permusyawaratan Desa (BPD) dalam membuat peraturan desa.",
+          "Lurah memimpin wilayah pemerintahan yang berada di daerah pedesaan terpencil.",
+          "Lurah berstatus sebagai Pegawai Negeri Sipil (PNS) yang diangkat oleh bupati/wali kota."
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Di rumah, di sekolah, maupun di lingkungan masyarakat selalu terdapat aturan yang berlaku. Pengertian aturan yang paling benar adalah ....",
+        "opsi": [
+          "keinginan pribadi yang harus dituruti oleh semua orang di sekitar kita.",
+          "daftar kegiatan hiburan yang dilakukan saat hari libur sekolah.",
+          "hukuman berat yang diberikan kepada anak yang tidak mau bermain bersama.",
+          "ketentuan atau tata tertib yang dibuat untuk mengatur perilaku manusia agar tercipta ketertiban."
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Aturan di lingkungan sekitar terbagi menjadi aturan tertulis dan aturan tidak tertulis. Pernyataan yang tepat untuk membedakan keduanya adalah ....",
+        "opsi": [
+          "aturan tertulis hanya berlaku untuk orang dewasa, sedangkan aturan tidak tertulis untuk anak-anak.",
+          "aturan tertulis dicantumkan secara resmi dalam dokumen/papan tata tertib, sedangkan aturan tidak tertulis berupa kebiasaan atau norma yang disepakati bersama.",
+          "aturan tertulis tidak memiliki sanksi jika dilanggar, sedangkan aturan tidak tertulis memiliki sanksi penjara.",
+          "aturan tertulis dibuat oleh ketua kelas, sedangkan aturan tidak tertulis dibuat oleh presiden."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Di lingkungan perumahan warga terdapat aturan untuk menjaga keamanan dan kebersihan bersama. Berikut ini contoh penerapan aturan yang tepat di lingkungan masyarakat adalah ....",
+        "opsi": [
+          "memakai seragam merah putih lengkap dengan topi saat upacara bendera.",
+          "merapikan tempat tidur dan membantu ibu mencuci piring setelah makan.",
+          "membuang sampah pada tempatnya, melapor jika ada tamu menginap, dan mengikuti kerja bakti.",
+          "mengerjakan tugas piket menyapu ruang kelas sebelum bel masuk berbunyi."
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "SD Negeri Harapan Bangsa memiliki tata tertib agar siswa datang tepat waktu, memakai seragam rapi, dan menjaga kebersihan kelas. Manfaat utama melaksanakan aturan di sekolah tersebut adalah ....",
+        "opsi": [
+          "kegiatan belajar mengajar berlangsung tertib, nyaman, dan aman bagi semua warga sekolah.",
+          "siswa menjadi takut untuk bertanya kepada guru saat mengalami kesulitan belajar.",
+          "waktu istirahat siswa menjadi berkurang karena sibuk membaca tata tertib.",
+          "sekolah menjadi sepi karena tidak ada siswa yang berani datang ke sekolah."
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan situasi lalu lintas berikut: Lampu lalu lintas menyala merah, anak-anak sekolah sedang menyeberang di zebra cross, namun seorang pengendara sepeda motor tetap melaju menerobos lampu merah sehingga hampir menabrak penyeberang dan membuat mobil di belakang berhenti mendadak.\n\nBerdasarkan situasi tersebut, dampak yang terjadi akibat tidak menaati aturan adalah ....",
+        "opsi": [
+          "jalan raya menjadi semakin lancar dan pengendara merasa lebih aman.",
+          "terjadi kemacetan lalu lintas dan membahayakan keselamatan pengguna jalan.",
+          "pejalan kaki dapat menyeberang jalan dengan lebih cepat dan tenang.",
+          "kendaraan dari arah lain dapat melaju dengan kecepatan tinggi tanpa hambatan."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Seorang anak yang terbiasa mematuhi aturan di rumah dan di sekolah tanpa harus selalu diawasi oleh orang tua maupun guru akan membentuk karakter positif dalam dirinya. Kaitan antara kepatuhan terhadap aturan dengan pembentukan karakter adalah ....",
+        "opsi": [
+          "melatih tumbuhnya sikap disiplin, tanggung jawab, dan menghormati orang lain.",
+          "membuat anak menjadi bergantung pada perintah orang lain sepanjang hidupnya.",
+          "menjadikan anak suka mencari alasan ketika melakukan sebuah kesalahan.",
+          "menghilangkan rasa percaya diri anak saat bergaul dengan teman sebaya."
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Siswa kelas IV dibagi menjadi beberapa kelompok untuk mengerjakan proyek kerajinan tangan. Sebelum mulai bekerja, setiap kelompok diminta menyusun aturan kelompok. Prinsip penyusunan aturan kelompok yang tepat adalah ....",
+        "opsi": [
+          "dibuat oleh ketua kelompok seorang diri tanpa mendengarkan pendapat anggota lain.",
+          "disusun berdasarkan kesepakatan bersama seluruh anggota kelompok secara adil.",
+          "dibuat sesulit mungkin agar ada anggota kelompok yang mendapatkan hukuman.",
+          "hanya menguntungkan anggota kelompok yang paling pandai menggambar."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan langkah-langkah acak dalam menyusun aturan kelompok belajar berikut!\n1) Menyepakati bersama aturan yang telah dirumuskan.\n2) Mengidentifikasi masalah atau kebutuhan selama kegiatan belajar kelompok.\n3) Mengusulkan poin-poin aturan yang adil bagi setiap anggota.\n4) Menuliskan dan melaksanakan aturan kelompok dengan penuh tanggung jawab.\n\nUrutan langkah penyusunan aturan kelompok yang benar adalah ....",
+        "opsi": [
+          "1 – 2 – 3 – 4",
+          "2 – 1 – 3 – 4",
+          "3 – 2 – 4 – 1",
+          "2 – 3 – 1 – 4"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Pada awal tahun ajaran baru, wali kelas dan seluruh siswa kelas IV bermusyawarah membuat kesepakatan kelas. Tujuan utama dibentuknya aturan yang disepakati bersama tersebut adalah ....",
+        "opsi": [
+          "mencari-cari kesalahan siswa agar dapat diberikan hukuman.",
+          "menciptakan ketertiban, keadilan, dan rasa tanggung jawab bersama di dalam kelas.",
+          "membatasi kebebasan siswa untuk berpendapat dan bertanya saat belajar.",
+          "memudahkan ketua kelas memerintah teman-temannya sesuka hati."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Beni datang terlambat ke sekolah karena bangun kesiangan. Sebagai ketua kelas dan petugas ketertiban, tindakan paling bijak yang dapat dilakukan sebelum memberikan sanksi sesuai kesepakatan kelas adalah ....",
+        "opsi": [
+          "menanyakan alasan keterlambatan Beni dengan sopan dan mengingatkannya tentang aturan kelas.",
+          "langsung memarahi Beni di depan seluruh teman sekelas dengan suara keras.",
+          "menyuruh Beni pulang kembali ke rumah dan tidak boleh mengikuti pelajaran.",
+          "mencatat nama Beni berkali-kali agar mendapat hukuman yang lebih berat."
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Setiap sekolah memiliki aturan atau tata tertib yang wajib dipatuhi oleh seluruh warga sekolah. Pernyataan berikut ini yang paling benar mengenai aturan sekolah adalah ....",
+        "opsi": [
+          "aturan sekolah hanya wajib dipatuhi oleh siswa kelas I sampai kelas III saja.",
+          "aturan sekolah boleh dilanggar apabila tidak ada guru yang melihatnya.",
+          "aturan sekolah bersifat mengikat seluruh warga sekolah demi kelancaran kegiatan belajar.",
+          "aturan sekolah dibuat untuk menyulitkan siswa saat bermain di halaman."
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Kelas IV telah menyepakati jadwal piket kebersihan setiap hari. Hari ini adalah jadwal piket kelompok Siti, namun salah satu anggota kelompoknya sedang sakit dan tidak masuk sekolah. Sikap tanggung jawab terhadap aturan piket kelas yang tepat diterapkan Siti dan anggota lainnya adalah ....",
+        "opsi": [
+          "tetap melaksanakan tugas piket dengan bekerja sama membagi tugas anggota yang sakit.",
+          "membiarkan kelas kotor karena anggota kelompok piket tidak lengkap.",
+          "menyuruh kelompok piket hari besok untuk menggantikan tugas hari ini.",
+          "pulang lebih awal sebelum membersihkan papan tulis dan menyapu lantai."
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Saat jam istirahat, Edo, Fajar, dan Gilang sepakat bermain petak umpet di halaman sekolah dengan aturan tidak boleh bersembunyi di tempat yang berbahaya seperti dekat gudang atau pagar luar sekolah. Ketika giliran Edo bersembunyi, ia melihat pintu gudang terbuka. Tindakan Edo yang sesuai dengan aturan bermain adalah ....",
+        "opsi": [
+          "masuk ke dalam gudang agar tidak mudah ditemukan oleh penjaga.",
+          "membatalkan permainan secara sepihak tanpa memberi tahu teman-temannya.",
+          "mengajak Fajar untuk ikut bersembunyi di balik tumpukan barang di gudang.",
+          "mematuhi kesepakatan dengan mencari tempat persembunyian lain yang aman di halaman."
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Keluarga Nina memiliki kesepakatan di rumah untuk mematikan televisi pada pukul 18.00 hingga 20.00 agar seluruh anak dapat fokus belajar dan mengulang pelajaran sekolah. Saat pukul 18.00 tiba, acara kartun kesukaan Nina belum selesai. Penerapan aturan keluarga yang tepat dilakukan Nina adalah ....",
+        "opsi": [
+          "tetap menonton televisi hingga acara selesai sambil sembunyi-sembunyi.",
+          "meminta adik yang mematikan televisi sementara Nina tetap duduk di depan layar.",
+          "membesarkan volume televisi agar tidak terdengar suara panggilan orang tua.",
+          "segera mematikan televisi sesuai kesepakatan dan mulai menyiapkan buku pelajaran."
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Warga RT 03 sepakat menjaga kebersihan lingkungan dengan tidak membuang sampah ke saluran air (selokan) dan memilah sampah organik serta anorganik di depan rumah masing-masing. Contoh penerapan aturan di lingkungan masyarakat yang sesuai kesepakatan tersebut adalah ....",
+        "opsi": [
+          "membuang kantong plastik berisi sampah rumah tangga ke sungai saat hujan turun.",
+          "memisahkan sampah daun kering dan botol plastik ke dalam dua tempat sampah berbeda di depan rumah.",
+          "menumpuk sampah di pinggir jalan umum agar dibersihkan oleh warga RT lain.",
+          "membakar sampah plastik di dekat rumah tetangga pada siang hari."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Sebagai anggota keluarga, warga sekolah, dan warga masyarakat, setiap anak memiliki hak dan kewajiban. Pengertian hak yang paling tepat adalah ....",
+        "opsi": [
+          "segala sesuatu yang harus kita kerjakan dengan penuh rasa tanggung jawab.",
+          "segala sesuatu yang pantas dan mutlak diterima atau dimiliki oleh seseorang.",
+          "sanksi yang diberikan kepada seseorang karena melanggar tata tertib.",
+          "tugas tambahan yang diberikan guru setelah menyelesaikan ulangan."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Setiap anak memiliki berbagai hak yang harus dipenuhi oleh orang tua di lingkungan keluarga. Berikut ini yang termasuk contoh hak anak di lingkungan rumah adalah ....",
+        "opsi": [
+          "membersihkan kamar tidur dan merapikan mainan setelah digunakan.",
+          "menghormati nasihat ayah dan ibu serta membantu pekerjaan rumah.",
+          "mendapatkan kasih sayang, makanan bergizi, tempat tinggal yang layak, dan perlindungan.",
+          "menjaga kebersihan halaman rumah bersama anggota keluarga."
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Selain memiliki hak, setiap warga masyarakat juga memiliki kewajiban saat berada di tempat umum seperti jalan raya. Contoh kewajiban di jalan raya yang harus dipatuhi adalah ....",
+        "opsi": [
+          "mendapatkan jalan raya yang mulus dan bebas dari lubang.",
+          "menyeberang jalan melalui zebra cross atau jembatan penyeberangan serta mematuhi rambu lalu lintas.",
+          "menikmati fasilitas trotoar yang teduh dan bersih saat berjalan kaki.",
+          "menggunakan seluruh badan jalan untuk bermain bola bersama teman."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Seluruh siswa kelas IV selalu melaksanakan kewajiban menjaga kebersihan kelas, datang tepat waktu, dan mendengarkan penjelasan guru dengan saksama. Dampak positif yang timbul dari pemenuhan kewajiban di sekolah tersebut adalah ....",
+        "opsi": [
+          "lingkungan kelas menjadi bersih, sehat, dan prestasi belajar siswa meningkat.",
+          "tugas petugas kebersihan sekolah menjadi semakin berat setiap harinya.",
+          "siswa tidak lagi memiliki waktu untuk bermain bersama teman saat istirahat.",
+          "guru menjadi jarang memberikan bimbingan kepada siswa di dalam kelas."
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Saat ibu guru sedang menjelaskan materi pelajaran di depan kelas, Tono dan Budi justru asyik mengobrol dengan suara keras dan bercanda di bangku belakang. Perilaku Tono dan Budi tersebut merupakan bentuk pelanggaran terhadap hak orang lain, yaitu ....",
+        "opsi": [
+          "hak teman-teman sekelas untuk mendapatkan suasana belajar yang tenang dan nyaman.",
+          "hak teman-teman untuk bermain di lapangan olahraga saat jam pelajaran.",
+          "hak petugas kantin untuk menjual makanan sehat kepada siswa.",
+          "hak warga sekolah untuk mendapatkan seragam sekolah gratis."
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Dalam kehidupan sehari-hari, pelaksanaan hak dan kewajiban harus berjalan secara beriringan. Prinsip pelaksanaan hak dan kewajiban yang tepat adalah ....",
+        "opsi": [
+          "melaksanakan kewajiban dengan penuh tanggung jawab terlebih dahulu baru menerima hak secara seimbang.",
+          "menuntut hak sebanyak-banyaknya terlebih dahulu sebelum melakukan kewajiban.",
+          "hanya melaksanakan kewajiban jika dijanjikan hadiah oleh orang tua atau guru.",
+          "mengabaikan kewajiban asalkan hak pribadi sudah terpenuhi seluruhnya."
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Sebagian orang terkadang bersikap tidak seimbang dalam menjalankan hak dan kewajibannya. Karakteristik sikap yang menunjukkan ketidakseimbangan dalam berhak adalah ....",
+        "opsi": [
+          "selalu mendahulukan tugas piket kelas sebelum bermain bersama teman.",
+          "menghargai hak teman yang sedang berpendapat saat diskusi kelompok.",
+          "selalu menuntut haknya dipenuhi dengan sempurna, tetapi sering melalaikan kewajibannya.",
+          "menerima hasil keputusan musyawarah dengan lapang dada meskipun berbeda pendapat."
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Perhatikan daftar hak dan kewajiban anak di rumah berikut!\n1) Mendapatkan uang saku dan waktu bermain.\n2) Membantu orang tua merapikan meja makan.\n3) Menyelesaikan tugas pekerjaan rumah (PR) dari sekolah.\n4) Mendapatkan kasih sayang dan perhatian orang tua.\n\nUrutan prioritas yang tepat bagi seorang anak sepulang sekolah antara kewajiban dan hak pada daftar tersebut adalah ....",
+        "opsi": [
+          "1 – 4 – 2 – 3",
+          "4 – 1 – 3 – 2",
+          "1 – 2 – 3 – 4",
+          "2 – 3 – 1 – 4"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Pada malam hari sekitar pukul 21.30 WIB, ayah dan ibu sudah beristirahat tidur di kamar karena besok pagi harus bekerja. Sebagai anak yang menghargai hak orang lain untuk beristirahat dengan tenang, kewajiban yang harus kamu lakukan adalah ....",
+        "opsi": [
+          "menyetel musik dengan suara keras di ruang keluarga.",
+          "mengetuk pintu kamar orang tua berulang kali tanpa keperluan penting.",
+          "mengajak teman-teman bermain kejar-kejaran di dalam rumah.",
+          "mengecilkan suara televisi atau gawai dan tidak berteriak-teriak di dalam rumah."
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Dalam kegiatan diskusi kelompok mata pelajaran Pendidikan Pancasila, setiap anggota kelompok diberi kesempatan menyampaikan usulan. Ketika Lani sedang menyampaikan pendapatnya, cara menghargai hak teman yang tepat adalah ....",
+        "opsi": [
+          "memotong pembicaraan Lani sebelum ia selesai menjelaskan idenya.",
+          "mendengarkan pendapat Lani dengan tenang hingga selesai dan menanggapinya dengan santun.",
+          "berbicara sendiri dengan teman di sebelah karena tidak setuju dengan Lani.",
+          "menertawakan usulan Lani karena dianggap terlalu sederhana."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Untuk menentukan tujuan karya wisata kelas IV, wali kelas mengajak seluruh siswa bermusyawarah. Prinsip pengambilan keputusan bersama dalam musyawarah yang sesuai dengan nilai-nilai sila keempat Pancasila adalah ....",
+        "opsi": [
+          "keputusan ditentukan oleh siswa yang suaranya paling keras di kelas.",
+          "mengutamakan musyawarah untuk mencapai mufakat dengan semangat kekeluargaan.",
+          "ketua kelas berhak menentukan keputusan sendiri tanpa perlu bertanya kepada anggota.",
+          "keputusan diambil berdasarkan keinginan kelompok siswa yang paling populer."
+        ],
+        "kunci": 1
+      }
+    ]
+  },
+  {
+    "id": "bindo",
+    "nama": "Bahasa Indonesia",
+    "judul": "Bahasa Indonesia Kelas IV",
+    "ikon": "📚",
+    "warna": "#2563eb",
+    "token": "BINDO26",
+    "durasi": 90,
+    "soal": [
+      {
+        "tanya": "Bacalah kutipan dialog berikut!\nRafka : “Ibu, apakah aku boleh bermain bola di halaman?”\nIbu : “Tentu boleh, Rafka.”\n\nKetika membaca kalimat yang diucapkan Rafka, nada kalimat yang benar adalah ….",
+        "opsi": [
+          "datar",
+          "membentak",
+          "meninggi di akhir",
+          "menurun di akhir"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Bacalah dialog berikut!\nOla : “Hore! aku mendapat hadiah dari ibu”\nHanif : “Selamat ya Lala!”\n\nEkspresi wajah yang tepat saat Ola mengucapkan kalimat tersebut adalah ….",
+        "opsi": [
+          "sedih dan menangis",
+          "tersenyum lebar",
+          "marah dan cemberut",
+          "pucat ketakutan"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Abinaya melihat Ibunya kesulitan membawa belanjaan. Dia segera menghampirinya dan membantu membawa belanjaan ibu sampai ke rumah.\n\nIsi dari cerita tersebut adalah ....",
+        "opsi": [
+          "Abinaya bermain bersama ibunya",
+          "Abinaya meminta uang kepada ibunya",
+          "Abinaya membantu ibunya membawa belanjaan",
+          "Abinaya membiarkan ibunya membawa belanjaan sendiri"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Setelah bangun tidur Reza merapikan tempat tidur, kemudian Reza mandi dan memakai seragam, lalu Ia sarapan bersama keluarga sebelum berangkat sekolah.\n\nPeristiwa yang terjadi pertama kali adalah ....",
+        "opsi": [
+          "Reza berangkat sekolah",
+          "Reza sarapan bersama keluarga",
+          "Reza bangun tidur",
+          "Reza memakai seragam"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Bacalah cuplikan cerita di bawah ini!\nSaat pulang sekolah, Edo menemukan dompet di halaman sekolah. Ia mengambil dompet itu dan menyerahkannya kepada guru. Ternyata dompet itu milik pak Rudi. Pak Rudi berterima kasih kepada Edo.\n\nPeristiwa penting dalam cerita tersebut adalah ....",
+        "opsi": [
+          "Edo bermain di halaman sekolah",
+          "Edo menemukan dompet",
+          "Edo membeli dompet baru",
+          "Edo membawa dompet pulang"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan kartu peristiwa berikut!\n1. Tanaman kembali segar\n2. Shakila melihat tanaman layu\n3. Shakila menyiram tanaman\n\nUrutan peristiwa yang benar adalah ....",
+        "opsi": [
+          "1 – 2 – 3",
+          "2 – 3 – 1",
+          "2 – 1 – 3",
+          "1 – 3 – 2"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Bacalah paragraf berikut!\nOlahraga sangat baik bagi kesehatan tubuh. Dengan berolahraga, tubuh menjadi sehat dan kuat. Olahraga juga membuat badan terasa segar.\n\nIde pokok paragraf tersebut adalah ....",
+        "opsi": [
+          "Manfaat olahraga",
+          "Jenis olahraga",
+          "Waktu berolahraga",
+          "Cara berolahraga"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan kalimat-kalimat berikut!\n(1) Sarapan membuat tubuh memiliki tenaga.\n(2) Sarapan sangat penting bagi kesehatan.\n(3) Sarapan membantu kita berkonsentrasi saat belajar.\n(4) Jika tidak sarapan tubuh akan terasa lemas.\n\nKalimat utama pada paragraf tersebut adalah ….",
+        "opsi": [
+          "kalimat nomor 1",
+          "kalimat nomor 2",
+          "kalimat nomor 3",
+          "kalimat nomor 4"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Kalimat yang berfungsi untuk memperjelas kalimat utama disebut ….",
+        "opsi": [
+          "kalimat pembuka",
+          "kalimat tanya",
+          "kalimat pendukung",
+          "kalimat penutup"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Bacalah paragraf berikut!\nAir hujan dapat dimanfaatkan untuk berbagai keperluan. Air hujan dapat ditampung untuk menyiram tanaman. Air hujan juga dapat digunakan untuk membersihkan halaman. Dengan begitu, kita dapat menghemat penggunaan air bersih.\n\nJudul yang tepat untuk paragraf tersebut adalah ….",
+        "opsi": [
+          "Manfaat Air Hujan",
+          "Bermain Air Hujan",
+          "Bahaya Air Hujan",
+          "Menghemat Air Hujan"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Bacalah paragraf berikut!\nAir hujan dapat dimanfaatkan untuk berbagai keperluan. Air hujan dapat ditampung untuk menyiram tanaman. Air hujan juga dapat digunakan untuk membersihkan halaman. Dengan begitu, kita dapat menghemat penggunaan air bersih.\n\nYang bukan kalimat pendukung pada paragraf tersebut adalah ….",
+        "opsi": [
+          "air hujan dapat ditampung untuk menyiram tanaman",
+          "air hujan dapat digunakan untuk membersihkan halaman",
+          "air hujan dapat dimanfaatkan untuk berbagai keperluan",
+          "kita dapat menghemat penggunaan air bersih"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Kancil sedang berjalan-jalan di hutan. Tiba-tiba ia melihat banyak buah mentimun di kebun Pak Tani. Kancil pun segera masuk dan memakannya.\n\nTokoh utama dalam cerita tersebut adalah ....",
+        "opsi": [
+          "Kancil",
+          "Pak Tani",
+          "Hutan",
+          "Mentimun"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Raka selalu datang tepat waktu ke sekolah. Ia juga mengerjakan tugas dengan sungguh-sungguh.\n\nWatak Raka beserta buktinya adalah ....",
+        "opsi": [
+          "Raka rajin karena datang tepat waktu",
+          "Raka sombong karena mengerjakan tugas",
+          "Raka pemarah karena tidak mau belajar",
+          "Raka malas karena sering terlambat"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Tiara menemukan pensil di bawah meja. Ia segera mengembalikan pensil itu kepada pemiliknya.\n\nWatak Tiara dalam cerita tersebut adalah ….",
+        "opsi": [
+          "jujur",
+          "pemarah",
+          "malas",
+          "sombong"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Pada hari Minggu Adiba dan ayahnya pergi ke kebun. Mereka menanam cabai dan tomat.\n\nLatar tempat pada cerita di atas adalah ….",
+        "opsi": [
+          "Sekolah",
+          "Kebun",
+          "Pasar",
+          "Perpustakaan"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Setelah bangun tidur Zidan segera mandi dan memakai seragam sekolah. Setelah sarapan pagi Ia berpamitan kepada ibunya.\n\nLatar waktu pada cerita tersebut adalah ….",
+        "opsi": [
+          "malam hari",
+          "siang hari",
+          "pagi hari",
+          "sore hari"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Bacalah penggalan cerita berikut!\nSore itu, langit terlihat mendung. Tiba-tiba hujan turun dengan deras. Elgio yang sedang berjalan pulang tidak membawa payung. Akhirnya, ia berteduh di sebuah warung.\n\nHubungan latar cuaca dengan masalah yang dialami Elgio adalah ....",
+        "opsi": [
+          "Cuaca cerah membuat Elgio kepanasan",
+          "Hujan deras membuat Elgio harus berteduh",
+          "Cuaca panas membuat Elgio membeli payung",
+          "Hujan deras membuat Elgio hujan-hujanan"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Berikut ini yang bukan termasuk unsur intrinsik dalam sebuah karya sastra adalah ....",
+        "opsi": [
+          "tema",
+          "biografi",
+          "amanat",
+          "alur"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Urutan tahapan alur cerita dari awal hingga akhir adalah ….",
+        "opsi": [
+          "penyelesaian - masalah - awal cerita",
+          "masalah - awal cerita - penyelesaian",
+          "awal cerita - masalah - penyelesaian",
+          "awal cerita - penyelesaian - masalah"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Bacalah kutipan cerita berikut!\nRafi tidak sengaja menjatuhkan pot bunga milik ibunya hingga pecah. Ia segera meminta maaf kepada ibunya. Setelah itu, Tono membantu ibu membersihkan pecahan pot tersebut.\n\nMasalah yang terjadi dalam cerita tersebut adalah ....",
+        "opsi": [
+          "Rafi minta maaf kepada ibu",
+          "Rafi membersihkan pot",
+          "Rafi menjatuhkan pot",
+          "Rafi membantu ibu"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Bacalah kutipan cerita berikut!\nRafi tidak sengaja menjatuhkan pot bunga milik ibunya hingga pecah. Ia segera meminta maaf kepada ibunya. Setelah itu, Tono membantu ibu membersihkan pecahan pot tersebut.\n\nPenyelesaian masalah yang dilakukan Rafi adalah ....",
+        "opsi": [
+          "menyembunyikan pot yang pecah",
+          "menyalahkan orang lain",
+          "meminta maaf dan membantu ibu",
+          "membiarkan pot tetap berantakan"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Pesan yang disampaikan pengarang secara tersurat maupun tersirat dalam sebuah karya sastra disebut ....",
+        "opsi": [
+          "tema",
+          "tokoh",
+          "amanat",
+          "latar"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Di akhir cerita, nenek berpesan kepada cucunya, \"Cucuku, katakan hal yang sebenarnya meskipun itu pahit. Jangan pernah berbohong kepada siapa pun.\"\n\nAmanat yang tertulis dalam cerita tersebut adalah ....",
+        "opsi": [
+          "kita harus rajin menabung",
+          "kita harus mendengarkan nenek",
+          "kita tidak boleh berkata kasar",
+          "kita harus jujur dan tidak berbohong"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Teman Nina lupa membawa bekal. Nina membagi roti yang dibawanya. Mereka makan bersama dengan gembira.\n\nTindakan baik yang dilakukan Nina adalah ....",
+        "opsi": [
+          "memakan bekalnya sendiri",
+          "mengejek bekal temannya",
+          "meminta bekal milik temannya",
+          "membagi bekal dengan temannya"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Fajar menemukan uang di bawah meja kelas. Ia menyerahkannya kepada guru agar dapat dikembalikan kepada pemiliknya.\n\nContoh penerapan pesan cerita di sekolah adalah ....",
+        "opsi": [
+          "mengambil barang yang bukan milik kita",
+          "menyimpan uang teman diam-diam",
+          "membiarkan barang temuan hilang",
+          "menyerahkan barang temuan kepada guru"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Mila bertugas memberi makan ikan setiap pagi. Ia bangun tepat waktu dan melaksanakan tugasnya tanpa harus diingatkan.\n\nContoh sikap tanggung jawab yang sesuai dengan cerita tersebut adalah ....",
+        "opsi": [
+          "memberi makan ikan sesuai jadwal",
+          "menunggu orang lain memberi makan ikan",
+          "mengandalkan ibu memberi makan ikan",
+          "memberi makan ikan hanya saat ingin"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Dalam diskusi kelas, Sinta berpendapat bahwa kelas perlu dihias dengan tanaman. Namun, Riko memiliki pendapat yang berbeda. Ia ingin kelas dihias dengan gambar.\n\nSikap yang tepat saat mendengar pendapat Riko adalah ....",
+        "opsi": [
+          "Menertawakan pendapat Riko",
+          "Memaksa Riko mengikuti pendapat Sinta",
+          "Mengejek pendapat Riko",
+          "Menghargai pendapat Riko"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Pesan cerita: \"Janganlah menjadi orang yang sombong jika memiliki kepandaian.\"\n\nPenjelasan amanat yang maknanya sesuai dengan pesan tersebut adalah ....",
+        "opsi": [
+          "kita tidak perlu pandai agar tidak sombong",
+          "kepandaian hanya untuk diri sendiri",
+          "kita harus memamerkan kepintaran kita",
+          "kita harus rendah hati walaupun pintar"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Cerita 1 : Rara menyiram tanaman setiap pagi sehingga tanaman tumbuh subur.\nCerita 2 : Beni memberi makan kelinci sesuai jadwal sehingga kelinci tetap sehat.\n\nPersamaan amanat kedua cerita adalah kita harus ....",
+        "opsi": [
+          "merawat makhluk hidup dengan baik",
+          "membeli makhluk hidup untuk dikoleksi",
+          "membiarkan makhluk hidup tumbuh sendiri",
+          "mengajak bermain makhluk hidup"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Simaklah teks berikut!\nSetiap pulang sekolah, Nisa membantu ibunya merapikan rumah. Ia menyapu lantai dan merapikan mainan adiknya.\n\nTindakan yang dilakukan Nisa pada teks di atas adalah ....",
+        "opsi": [
+          "membantu ibu merapikan rumah",
+          "makan sambil menonton televisi",
+          "membiarkan rumah berantakan",
+          "mengajak adik bermain"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Simaklah cerita berikut!\nKancil berbohong kepada Gajah dengan mengatakan bahwa ada seorang pemburu di dekatnya. Ketika Gajah berlari ketakutan, Kancil mengambil makanan milik Gajah. Suatu hari, Kancil terperosok ke dalam lubang dan meminta pertolongan kepada Gajah. Namun, Gajah tidak mau menolong Kancil karena sudah tidak percaya kepadanya.\n\nAkibat dari perbuatan kancil yang suka berbohong adalah ....",
+        "opsi": [
+          "Kancil mendapat banyak makanan",
+          "Kancil menjadi sahabat gajah",
+          "Kancil tidak dipercaya lagi oleh gajah",
+          "Kancil keluar dari lubang dengan mudah"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Rina melihat Susi duduk sendirian. Susi terlihat sedih karena tidak memiliki teman bermain. Rina kemudian mengajak Susi bermain bersama teman-temannya. Susi merasa senang.\n\nJika melihat teman yang sedang bersedih, tindakan yang tepat adalah ....",
+        "opsi": [
+          "mengejeknya",
+          "mengajak bermain",
+          "menjauhinya",
+          "membiarkannya"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Di akhir cerita terdengar pesan, \"Hendaknya kamu selalu menepati janji yang telah kamu buat.\"\n\nUngkapan yang memiliki makna sama dengan pesan tersebut adalah ....",
+        "opsi": [
+          "janji harus selalu ditepati",
+          "janji tidak harus selalu ditepati",
+          "ingkari janji jika memang sulit",
+          "buatlah janji sebanyak-banyaknya"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Simaklah cerita di bawah ini!\nPagi itu, Sinta terburu-buru berangkat sekolah. Ia lupa memasukkan buku pelajaran ke dalam tas. Ketika sampai di sekolah, ia tidak dapat mengikuti pelajaran dengan baik karena bukunya tertinggal di rumah.\n\nPesan yang tepat dari cerita tersebut adalah ....",
+        "opsi": [
+          "kita harus buru-buru berangkat ke sekolah",
+          "kita tidak perlu membawa buku ke sekolah",
+          "kita boleh melupakan tugas sekolah",
+          "kita harus mempersiapkan perlengkapan sekolah"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Tono melihat sampah berserakan di halaman sekolah. Ia mengambil sapu lalu membersihkannya. Temannya, Beni, membantu mengumpulkan sampah.\n\nSetelah menyimak cerita tersebut, perhatikan dua pendapat berikut!\nPendapat 1: Tono dan Beni memiliki sikap peduli terhadap kebersihan.\nPendapat 2: Tono dan Beni tidak peduli terhadap lingkungan.\n\nPendapat yang benar adalah ....",
+        "opsi": [
+          "pendapat 1, karena mereka membersihkan sampah",
+          "pendapat 1, karena mereka membiarkan sampah",
+          "pendapat 2, karena mereka membersihkan halaman",
+          "pendapat 2, karena mereka bekerja sama"
+        ],
+        "kunci": 0
+      }
+    ]
+  },
+  {
+    "id": "binggris",
+    "nama": "Bahasa Inggris",
+    "judul": "Bahasa Inggris Kelas IV",
+    "ikon": "🇬🇧",
+    "warna": "#7c3aed",
+    "token": "BING26",
+    "durasi": 90,
+    "soal": [
+      {
+        "tanya": "Look at the picture below!\n(Picture: Bella and Arash are holding brooms and sweeping the floor).\n\nArash : “What are you doing?”\nBella  : “I am … the floor.”",
+        "opsi": [
+          "sweeping",
+          "washing",
+          "writing",
+          "reading"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: Five students are sitting at their desks in a classroom, reading and writing lessons).\n\nBased on the picture above, they are ….",
+        "opsi": [
+          "playing in the park.",
+          "studying in the classroom.",
+          "drawing something.",
+          "swimming in the pool."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Look at the following picture!\n(Picture: A girl is holding a pen and writing in her notebook on the desk).\n\nWhat is she doing?",
+        "opsi": [
+          "She is cleaning.",
+          "She is cooking.",
+          "She is reading.",
+          "She is writing."
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: A stack of books — note: according to the answer key, count them in tens).\n\nHow many books are there?",
+        "opsi": [
+          "thirty",
+          "fifty",
+          "forty",
+          "sixty"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: A classroom with one teacher's desk in front and two student desks).\n\nThere are … tables in the classroom.",
+        "svg": "<svg width=\"260\" height=\"145\" viewBox=\"0 0 260 145\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"6\" y=\"6\" width=\"248\" height=\"133\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n          <rect x=\"65\" y=\"14\" width=\"130\" height=\"32\" rx=\"4\" fill=\"#15803d\" stroke=\"#92400e\" stroke-width=\"3\"/>\n          <rect x=\"95\" y=\"52\" width=\"70\" height=\"24\" rx=\"3\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"1.5\"/>\n          <text x=\"130\" y=\"68\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#fff\">Table 1</text>\n          <rect x=\"35\" y=\"92\" width=\"75\" height=\"28\" rx=\"3\" fill=\"#f59e0b\" stroke=\"#78350f\" stroke-width=\"1.5\"/>\n          <text x=\"72\" y=\"110\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#fff\">Table 2</text>\n          <rect x=\"150\" y=\"92\" width=\"75\" height=\"28\" rx=\"3\" fill=\"#f59e0b\" stroke=\"#78350f\" stroke-width=\"1.5\"/>\n          <text x=\"187\" y=\"110\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#fff\">Table 3</text>\n        </svg>",
+        "opsi": [
+          "four",
+          "two",
+          "three",
+          "five"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Where is the ball?\nIt is ….",
+        "svg": "<svg width=\"220\" height=\"140\" viewBox=\"0 0 220 140\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"6\" y=\"6\" width=\"208\" height=\"128\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n          <circle cx=\"152\" cy=\"96\" r=\"22\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <polygon points=\"152,85 161,92 158,103 146,103 143,92\" fill=\"#1e293b\"/>\n          <rect x=\"52\" y=\"34\" width=\"96\" height=\"86\" fill=\"#c2a378\" stroke=\"#78350f\" stroke-width=\"2.5\"/>\n          <text x=\"100\" y=\"82\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#451a03\">BOX</text>\n        </svg>",
+        "opsi": [
+          "behind the box.",
+          "in front of the box.",
+          "in the box.",
+          "on the box."
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Look at the picture to complete the dialogue!\nBayu   : “Mom, where is the ball?”\nMother : “It is ….”",
+        "svg": "<svg width=\"220\" height=\"145\" viewBox=\"0 0 220 145\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"6\" y=\"6\" width=\"208\" height=\"133\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n          <circle cx=\"110\" cy=\"58\" r=\"24\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <polygon points=\"110,46 120,54 116,66 104,66 100,54\" fill=\"#1e293b\"/>\n          <polygon points=\"62,58 158,58 158,125 62,125\" fill=\"#c2a378\" stroke=\"#78350f\" stroke-width=\"2.5\"/>\n          <polygon points=\"62,58 44,44 92,44 110,58\" fill=\"#d6bc94\" stroke=\"#78350f\" stroke-width=\"2\"/>\n          <polygon points=\"158,58 176,44 128,44 110,58\" fill=\"#d6bc94\" stroke=\"#78350f\" stroke-width=\"2\"/>\n          <text x=\"110\" y=\"98\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#451a03\">BOX</text>\n        </svg>",
+        "opsi": [
+          "behind the box.",
+          "in front of the box.",
+          "in the box.",
+          "on the box."
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: Mother is wearing an apron and cooking food in a frying pan on the stove).\n\nBased on the picture above, where is mother?",
+        "opsi": [
+          "She is in the bathroom.",
+          "She is in the livingroom.",
+          "She is in the bedroom.",
+          "She is in the kitchen."
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Look at the picture carefully!\n(Picture: Cici and her father are sitting together on a sofa reading a book).\n\nWhere are Cici and father?",
+        "opsi": [
+          "He is in the livingroom.",
+          "She is in the livingroom.",
+          "They are in the livingroom.",
+          "We are in the living room."
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: A blue school bag is placed right on top of a wooden desk).\n\nBased on the picture above, where is the bag?\nIt is ….",
+        "opsi": [
+          "in the table.",
+          "on the table.",
+          "beside the table.",
+          "under the table."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: Students wearing sports jerseys are playing football on the grass field at school).\n\nArash  : \"Where are the students?\"\nMateen : \"…\"",
+        "opsi": [
+          "He is in the classroom.",
+          "They are in the school yard.",
+          "They are in the library.",
+          "She is in the canteen."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Look at the house map below. The bedroom is … the bathroom.",
+        "svg": "<svg width=\"260\" height=\"145\" viewBox=\"0 0 260 145\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"10\" width=\"240\" height=\"125\" rx=\"6\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2\"/>\n          <rect x=\"10\" y=\"10\" width=\"120\" height=\"62\" fill=\"#dbeafe\" stroke=\"#334155\" stroke-width=\"2\"/>\n          <text x=\"70\" y=\"45\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Bedroom</text>\n          <rect x=\"130\" y=\"10\" width=\"120\" height=\"62\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"2\"/>\n          <text x=\"190\" y=\"45\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#14532d\">Bathroom</text>\n          <rect x=\"10\" y=\"72\" width=\"80\" height=\"63\" fill=\"#fef3c7\" stroke=\"#334155\" stroke-width=\"2\"/>\n          <text x=\"50\" y=\"107\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#78350f\">Living Room</text>\n          <rect x=\"90\" y=\"72\" width=\"80\" height=\"63\" fill=\"#ffedd5\" stroke=\"#334155\" stroke-width=\"2\"/>\n          <text x=\"130\" y=\"107\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#7c2d12\">Kitchen</text>\n          <rect x=\"170\" y=\"72\" width=\"80\" height=\"63\" fill=\"#fce7f3\" stroke=\"#334155\" stroke-width=\"2\"/>\n          <text x=\"210\" y=\"107\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#831843\">Dining Room</text>\n        </svg>",
+        "opsi": [
+          "in",
+          "on",
+          "under",
+          "beside"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: A big, spacious classroom with 16 neat desks and chairs arranged in rows).\n\nBased on the picture above, the class is ….",
+        "opsi": [
+          "large",
+          "messy",
+          "dirty",
+          "small"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: A clean bedroom with a neatly made bed, lamps on nightstands, and a potted plant).\n\nMy bedroom is ….",
+        "opsi": [
+          "messy",
+          "dirty",
+          "tidy",
+          "small"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Look at the house picture!\n(Picture: Shows several rooms in a house including a kitchen with a stove, oven, and refrigerator).\n\nBased on the following picture, the place we used for cooking is the ….",
+        "opsi": [
+          "kitchen",
+          "bathroom",
+          "livingroom",
+          "garage"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: A dining table with four wooden chairs and a bowl of fresh fruits in the center).\n\nWe are … in the diningroom.",
+        "opsi": [
+          "sleeping",
+          "watching tv",
+          "eating",
+          "reading"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: Mother is cooking food on the stove in the kitchen).\n\nKimi   : \"What is mother doing?\"\nJoshua : \"She is … in the kitchen.\"",
+        "opsi": [
+          "playing",
+          "sleeping",
+          "reading",
+          "cooking"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: Cici, her brother, father, and mother are sitting on a blue sofa watching television together).\n\nCici and her family are watching tv ….",
+        "opsi": [
+          "in the livingroom.",
+          "in the diningroom.",
+          "in the bedroom.",
+          "in the bathroom."
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Where does the teacher teach?\n(Picture: A female teacher is standing in front of the green blackboard teaching students in class).",
+        "opsi": [
+          "The teacher is teaching in the library.",
+          "There is a teacher in the teacher room.",
+          "The teacher teaches in the classroom.",
+          "There are teachers in the school clinic."
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Joshua : “Where do you usually study?”\nKimi   : “…”\n(Picture: Kimi is studying at her desk beside a bed and night window at home).",
+        "opsi": [
+          "I study in the library.",
+          "I usually study in my bedroom.",
+          "I study in the diningroom.",
+          "I study in the class."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "How many students are there in the picture?\n(Picture: There are 5 students sitting at 5 desks in the classroom).",
+        "opsi": [
+          "There are five students.",
+          "There is five student.",
+          "There are five student.",
+          "There is five students."
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "How many white board are there?\n(Picture: A colorful classroom with 1 large white board hanging on the wall).",
+        "opsi": [
+          "There are a white board in the classroom.",
+          "There are white boards in the classroom.",
+          "There is no white board in the classroom.",
+          "There is a white board in the classroom."
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Look at the bedroom.\n(Picture: A white bed with a soft white pillow on top of the mattress).\n\nThere is a soft … on the bed.",
+        "opsi": [
+          "pillow",
+          "blanket",
+          "bolster",
+          "wardrobe"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Look at the picture! The ball is … the desk.",
+        "svg": "<svg width=\"240\" height=\"140\" viewBox=\"0 0 240 140\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"6\" y=\"6\" width=\"228\" height=\"128\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n          <rect x=\"30\" y=\"34\" width=\"180\" height=\"14\" rx=\"3\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"1.5\"/>\n          <rect x=\"44\" y=\"48\" width=\"12\" height=\"72\" fill=\"#92400e\"/>\n          <rect x=\"184\" y=\"48\" width=\"12\" height=\"72\" fill=\"#92400e\"/>\n          <circle cx=\"120\" cy=\"100\" r=\"20\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <polygon points=\"120,90 128,96 125,106 115,106 112,96\" fill=\"#1e293b\"/>\n        </svg>",
+        "opsi": [
+          "on",
+          "in",
+          "under",
+          "beside"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Look at the teacher's desk.\n(Picture: A single blue globe is placed on the wooden desk).\n\n… a globe on it.",
+        "opsi": [
+          "There are",
+          "There is",
+          "They are",
+          "Those are"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: One eraser and several pens are inside an open pencil case).\n\nSeraphine : \"….\"\nMira      : \"It is in the pencil case.\"\n\nWhich question is correct based on the picture?",
+        "opsi": [
+          "Where are the erasers?",
+          "What is the eraser?",
+          "Where are the pencils?",
+          "Where is the eraser?"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: Many colorful books are arranged neatly on the wooden bookshelf).\n\nZilva : \"….\"\nBagas : \"They are on the bookshelf.\"\n\nWhich question is correct based on the picture?",
+        "opsi": [
+          "Where are the books?",
+          "Where is the book?",
+          "What are the books?",
+          "Where is the bookshelf?"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Look at the following picture!\n\nAni  : \"Where is the cat?\"\nBayu : \"….\"",
+        "svg": "<svg width=\"220\" height=\"145\" viewBox=\"0 0 220 145\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"6\" y=\"6\" width=\"208\" height=\"133\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n          <rect x=\"55\" y=\"24\" width=\"110\" height=\"84\" fill=\"#c2a378\" stroke=\"#78350f\" stroke-width=\"2\"/>\n          <circle cx=\"110\" cy=\"72\" r=\"18\" fill=\"#f97316\" stroke=\"#9a3412\" stroke-width=\"1.5\"/>\n          <polygon points=\"95,60 98,46 106,56\" fill=\"#f97316\" stroke=\"#9a3412\" stroke-width=\"1.5\"/>\n          <polygon points=\"125,60 122,46 114,56\" fill=\"#f97316\" stroke=\"#9a3412\" stroke-width=\"1.5\"/>\n          <ellipse cx=\"110\" cy=\"104\" rx=\"16\" ry=\"20\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/>\n          <circle cx=\"104\" cy=\"69\" r=\"2.2\" fill=\"#1e293b\"/>\n          <circle cx=\"116\" cy=\"69\" r=\"2.2\" fill=\"#1e293b\"/>\n          <text x=\"110\" y=\"133\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Cat in front of the box</text>\n        </svg>",
+        "opsi": [
+          "It is behind the box.",
+          "It is in front of the box.",
+          "It is under the box.",
+          "It is inside the box."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: Five students are studying together in the classroom).\n\nWhich sentence matches the picture?",
+        "opsi": [
+          "There is five students in the classroom.",
+          "There are five students in the classroom.",
+          "There is a student in the library.",
+          "There are five teachers in the canteen."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Look at the following picture!\n(Picture: One female teacher wearing glasses is sitting at her desk in the office).\n\nWhich sentence is correct based on the picture?",
+        "opsi": [
+          "There are a teacher in the office.",
+          "There is a teacher in the office.",
+          "There is two teachers in the office.",
+          "There are teachers in the yard."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Read the text below!\n\"Hello! I am Made. My friends and I are in the library. We can read many storybooks here. However, we cannot eat or drink in the library.\"\n\nBased on the text, what activity can Made and his friends do in the library?",
+        "opsi": [
+          "They can eat snacks.",
+          "They can drink milk.",
+          "They can read storybooks.",
+          "They can play football."
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Read the text below!\n\"This is Cici. She is good at music and art. She can sing beautifully and draw nice pictures. Unfortunately, she can't swim because she is afraid of deep water.\"\n\nBased on the text, what activity cannot Cici do?",
+        "opsi": [
+          "She can't sing.",
+          "She can't draw pictures.",
+          "She can't swim.",
+          "She can't study art."
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Which sentence uses \"doesn't\" correctly?",
+        "opsi": [
+          "They doesn't play football in the classroom.",
+          "Budi doesn't bring his dictionary today.",
+          "I doesn't eat lunch in the canteen.",
+          "Siti and Nina doesn't study in the library."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Read the sentences below!\n1. Siti don't read a comic in the classroom.\n2. Budi and Made don't play football in the library.\n3. He don't bring a ruler today.\n4. Rina don’t like pizza.\n\nWhich sentence uses \"don't\" correctly?",
+        "opsi": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Look at the picture below!\n(Picture: Lily is standing next to her mother in the kitchen, assisting her while slicing vegetables).\n\nLily is a diligent daughter. She can … her mother in the kitchen.",
+        "opsi": [
+          "cook",
+          "help",
+          "play",
+          "watch"
+        ],
+        "kunci": 1
+      }
+    ]
+  },
+  {
+    "id": "bsunda",
+    "nama": "Bahasa Sunda",
+    "judul": "Bahasa Sunda Kelas IV",
+    "ikon": "🎭",
+    "warna": "#d97706",
+    "token": "SUNDA26",
+    "durasi": 90,
+    "soal": [
+      {
+        "tanya": "Baca téks di handap ieu pikeun ngajawab soal nomer 1 nepi ka 6!\n\nBanjir di Désa Sukamaju\nDina poé Senén, tanggal 12 Oktober 2026, aya kajadian banjir di Désa Sukamaju. Banjir éta kajadian kira-kira tabuh tilu soré. Hujan gedé turun ti beurang nepi ka soré. Walungan Cibodas ngagulidag sabab cai hujan ngumpul sarta solokan pinuh ku runtah.\nWarga anu imahna deukeut walungan buru-buru nyalametkeun barang-barangna. Kapala désa jeung masyarakat buru-buru ngabersihan walungan, pikeun ngangkat runtah tina solokan jeung ngabantu warga anu kakeunaan banjir.\n\n1. Kajadian anu dicaritakeun dina warta di luhur nyaéta ....",
+        "opsi": [
+          "lini di Désa Sukamaju",
+          "banjir di Désa Sukamaju",
+          "kahuruan di Désa Sukamaju",
+          "longsor di Désa Sukamaju"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "(Téks: Banjir di Désa Sukamaju)\nSaha anu babarengan ngayakeun beberesih?",
+        "opsi": [
+          "guru jeung murid",
+          "patani jeung padagang",
+          "dokter jeung perawat",
+          "Kapala désa jeung warga"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "(Téks: Banjir di Désa Sukamaju)\nDi mana kajadian banjir éta lumangsung?",
+        "opsi": [
+          "Désa Sukamaju",
+          "Désa Mekarsari",
+          "Désa Sukaraja",
+          "Désa Cibodas"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "(Téks: Banjir di Désa Sukamaju)\nIraha kajadian banjir éta lumangsung?",
+        "opsi": [
+          "Minggu, 11 Oktober 2026",
+          "Salasa, 13 Oktober 2026",
+          "Senén, 12 Oktober 2026",
+          "Rebo, 14 Oktober 2026"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "(Téks: Banjir di Désa Sukamaju)\nSabab utama walungan ngagulidag nyaéta ....",
+        "opsi": [
+          "loba lauk dina walungan",
+          "hujan gedé jeung solokan pinuh ku runtah",
+          "warga keur nyeuseuh di walungan",
+          "cai walungan dipaké nyiram kebon"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "(Téks: Banjir di Désa Sukamaju)\nKumaha runtuyan kajadian dina téks di luhur?",
+        "opsi": [
+          "warga beberesih, tuluy hujan turun, tuluy banjir",
+          "walungan garing, warga beberesih, tuluy hujan",
+          "warga nyalametkeun barang, tuluy hujan turun, tuluy walungan garing",
+          "hujan gedé, cai walungan ngagulidag, tuluy warga nyalametkeun barang jeung beberesih"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Baca sempalan warta di handap!\nDina poé Jumaah, murid kelas IV jeung guru ngayakeun gotong royong di sakola. Maranéhna nyapuan buruan, ngabersihan kelas, jeung melak kembang di taman sakola.\n\nGagasan utama warta di luhur nyaéta ....",
+        "opsi": [
+          "kagiatan gotong royong di sakola",
+          "lomba kabersihan antarkelas",
+          "kagiatan diajar di jero kelas",
+          "kagiatan melak paré di sawah"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Baca sempalan warta di handap pikeun ngajawab soal nomer 8 nepi ka 9!\nWarga babarengan ngumpulkeun bantuan pikeun korban banjir. Aya anu nyumbangkeun baju, kadaharan, jeung ubar-ubaran. Bantuan éta tuluy dibikeun ka warga anu kakeunaan banjir.\n\nPesen moral anu bisa dicokot tina warta di luhur nyaéta ....",
+        "opsi": [
+          "urang kudu hirup sorangan",
+          "urang kudu ngumpulkeun barang saloba-lobana",
+          "urang kudu silih tulungan ka sasama",
+          "urang kudu nyingkahan jalma anu keur susah"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "(Téks: Bantuan pikeun korban banjir)\nKecap 'kakeunaan banjir' dina warta di luhur kaasup kana istilah ....",
+        "opsi": [
+          "kasenian",
+          "kabencanaan",
+          "kadaharan",
+          "olahraga"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Kalimah anu kaasup fakta nyaéta ....",
+        "opsi": [
+          "Banjir téh kajadian anu pangpikareueuseunana.",
+          "Désa Sukamaju téh désa anu pangalusna.",
+          "Kuring ngarasa banjir téh matak pikaboseneun.",
+          "Banjir kajadian di Désa Sukamaju dina tanggal 12 Oktober 2026."
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Baca téks di handap ieu pikeun ngajawab soal nomer 11 nepi ka 12!\n\nKaulinan Tradisional Sunda\nKaulinan tradisional Sunda téh rupa-rupa. Aya kaulinan ucing sumput, sondah, galah asin, jeung congklak. Kaulinan éta biasana dipaénkeun babarengan jeung babaturan. Salian ti matak bungah, kaulinan tradisional ogé bisa ngalatih kasabaran, kaparigelan, jeung gawé bareng.\n\nGagasan utama paragraf di luhur nyaéta ....",
+        "opsi": [
+          "kaulinan tradisional Sunda rupa-rupa",
+          "kaulinan tradisional ngan bisa dipaénkeun sorangan",
+          "kaulinan tradisional hésé dipaénkeun",
+          "kaulinan tradisional ngan dipaénkeun ku kolot"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "(Téks: Kaulinan Tradisional Sunda)\nSalah sahiji gagasan pangrojong dina téks nyaéta ....",
+        "opsi": [
+          "kaulinan tradisional kudu dibeuli",
+          "kaulinan tradisional henteu pikaresepeun",
+          "kaulinan tradisional bisa ngalatih gawé bareng",
+          "kaulinan tradisional ngan aya di kota"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Gunung di Jawa Barat katémbong éndah nalika isuk-isuk.\nKecap anu sarua hartina jeung 'éndah' nyaéta ....",
+        "opsi": [
+          "goréng",
+          "geulis",
+          "poék",
+          "kotor"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Antonim atawa lawan kecap tina 'beresih' nyaéta ....",
+        "opsi": [
+          "rapih",
+          "resik",
+          "hérang",
+          "kotor"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Baca téks di handap ieu!\nPeuyeum mangrupa kadaharan tradisional ti Jawa Barat. Bahan dasar pikeun nyieun peuyeum nyaéta sampeu. Sampeu dikupas, dikumbah, tuluy dikukus. Sanggeus tiis, sampeu dibéré ragi pikeun difermentasi.\n\nBahan dasar pikeun nyieun peuyeum nyaéta ....",
+        "opsi": [
+          "sampeu",
+          "béas",
+          "jagong",
+          "hui"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Baca téks di handap ieu!\nÉnergi listrik kudu dipaké sacara hémat. Lamun geus teu dipaké, lampu kudu dipareuman. Televisi ogé kudu dipareuman lamun teu aya anu lalajo. Ku cara kitu, urang bisa ngurangan pamakéan listrik.\n\nPesen anu hayang ditepikeun ku panulis nyaéta ....",
+        "opsi": [
+          "urang kudu meuli lampu anyar",
+          "televisi kudu hurung unggal waktu",
+          "urang kudu hémat ngagunakeun énergi listrik",
+          "urang kudu ngagunakeun listrik saloba-lobana"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Perhatikan poster di handap ieu!\n(Poster judulna: 'Hayu Ngamumulé Budaya Sunda — Miara Budaya Sunda, Ngajaga Jati Diri Bangsa', nu eusina ngajak diajar basa Sunda, ngarojong kasenian Sunda, maké pakéan adat Sunda, jeung ngalestarikeun kadaharan khas Sunda).\n\nNaon maksud utama tina poster di luhur?",
+        "svg": "<svg width=\"280\" height=\"165\" viewBox=\"0 0 280 165\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"6\" y=\"6\" width=\"268\" height=\"153\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/>\n          <rect x=\"20\" y=\"14\" width=\"240\" height=\"34\" rx=\"8\" fill=\"#b45309\"/>\n          <text x=\"140\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#ffffff\">Hayu Ngamumulé Budaya Sunda</text>\n          <text x=\"75\" y=\"72\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\">• Diajar Basa Sunda</text>\n          <text x=\"205\" y=\"72\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\">• Kasenian Sunda</text>\n          <text x=\"75\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\">• Seni Tradisi Sunda</text>\n          <text x=\"205\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\">• Pakéan Adat Sunda</text>\n          <rect x=\"24\" y=\"114\" width=\"232\" height=\"32\" rx=\"6\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n          <text x=\"140\" y=\"134\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#78350f\">Miara Budaya Sunda, Ngajaga Jati Diri Bangsa</text>\n        </svg>",
+        "opsi": [
+          "ngajak barudak diajar musik modéren",
+          "ngajak masarakat miara jeung ngamumulé budaya Sunda",
+          "ngajak barudak ninggalkeun kasenian tradisional",
+          "ngajak masarakat pindah ka kota"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Di hiji lembur, masarakat masih ngagunakeun basa Sunda, ngayakeun kasenian jaipongan, sarta ngalaksanakeun gotong royong. Kacindekan anu luyu jeung kaayaan éta nyaéta ....",
+        "opsi": [
+          "budaya Sunda geus teu dipikawanoh",
+          "masarakat teu resep kana kasenian",
+          "masarakat ngan mikaresep budaya luar",
+          "budaya Sunda masih hirup jeung dipiara ku masarakat"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Aya runtah plastik sumebar di buruan sakola. Anjeun rék nepikeun saran ka babaturan ku basa lemes. Kalimah anu paling merenah nyaéta ....",
+        "opsi": [
+          "Punten, hayu urang beberesih supados sakola urang tetep bersih.",
+          "Heh, buru-buru beberesih!",
+          "Manéh kudu miceun runtah ayeuna!",
+          "Kuring teu paduli kana runtah éta."
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Hidep rék nyarankeun ka Bapak Guru sangkan kelas dihias. Kalimah anu merenah nyaéta ....",
+        "opsi": [
+          "Manéh kudu ngahias kelas ayeuna!",
+          "Kelas ieu kudu dihias ku hidep!",
+          "Punten, Bapa, kumaha upami kelas urang dihias supados langkung éndah?",
+          "Bapa, kelas ieu goréng pisan!"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Nalika maca sajak di hareupeun kelas, hal anu kudu diperhatikeun nyaéta ....",
+        "opsi": [
+          "maca bari seuri terus",
+          "maca kalayan sora tarik tanpa eureun",
+          "maca gancang sangkan geura réngsé",
+          "intonasi jeung artikulasi kudu écés tur merenah"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Dina diskusi kelompok, pamadegan anjeun béda jeung pamadegan babaturan. Kumaha cara nyanggah anu sopan?",
+        "opsi": [
+          "Pamadegan anjeun salah pisan!",
+          "Punten, abdi gaduh pamadegan anu rada béda.",
+          "Ulah loba omong, déngékeun kuring!",
+          "Kuring teu satuju, eureun waé!"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Susun kecap-kecap ieu sangkan jadi kalimah anu bener!\nnyapuan – buruan – murid – sakola",
+        "opsi": [
+          "Buruan nyapuan murid sakola.",
+          "Sakola buruan murid nyapuan.",
+          "Murid nyapuan buruan sakola.",
+          "Nyapuan murid sakola buruan."
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Lengkepan kalimah ieu!\nSampah plastik kudu ... kana tempat runtah.",
+        "opsi": [
+          "dipiceun",
+          "miceun",
+          "miceunan",
+          "piceunkeun"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Lengkepan kalimah ieu!\nBarudak keur ... di buruan sakola.",
+        "opsi": [
+          "lumpat",
+          "laleumpang",
+          "lalumpatan",
+          "lumpatkeun"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Tulisan huruf kapital anu bener nyaéta ....",
+        "opsi": [
+          "kuring cicing di jawa Barat.",
+          "kuring cicing di Jawa Barat.",
+          "kuring Cicing di jawa barat.",
+          "Kuring cicing di jawa barat."
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Tanda baca anu merenah pikeun kalimah warta nyaéta ....\nBarudak keur diajar basa Sunda (...)",
+        "opsi": [
+          "titik (.)",
+          "tanda tanya (?)",
+          "tanda seru (!)",
+          "tanda koma (,)"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan gambar kagiatan di buruan sakola! (Gambar nunjukkeun sababaraha murid keur babarengan melak tangkal ngora, ngagali taneuh, nyapu, sarta ngasupkeun runtah kana kantong plastik di hareupeun gedong sakola).\n\nKalimah déskripsi anu paling objektif dumasar kana gambar nyaéta ....",
+        "opsi": [
+          "Sakola téh tempat anu pangéndahna di dunya.",
+          "Barudak téh pasti resep pisan kana kagiatan éta.",
+          "Kagiatan éta téh matak bungah pisan.",
+          "Sababaraha murid keur melak tangkal jeung ngabersihan buruan sakola."
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Dumasar kana téks warta di nomor 1, banjir lumangsung di ....",
+        "opsi": [
+          "Désa Mekarsari",
+          "Désa Sukamaju",
+          "Désa Sukaraja",
+          "Désa Weragati"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Dumasar kana téks warta, saha anu mingpin kagiatan beberesih babarengan jeung warga?",
+        "opsi": [
+          "guru",
+          "kapala sakola",
+          "kapala désa",
+          "ketua kelas"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Baca téks di handap ieu!\nDina upacara adat Sunda, aya rupa-rupa pakakas jeung kalengkepan tradisional anu dipaké pikeun ngarojong lumangsungna acara.\n\nHartina kecap 'upacara adat' nyaéta ....",
+        "opsi": [
+          "kagiatan adat anu dilaksanakeun turun-tumurun",
+          "kagiatan dagang di pasar",
+          "kagiatan olahraga di lapang",
+          "kagiatan diajar di kelas"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Lengkepan kalimah ieu!\nPatani ngagunakeun ... pikeun ngolah taneuh saméméh melak paré.",
+        "opsi": [
+          "pacul",
+          "sapu",
+          "péso dapur",
+          "piring"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Lengkepan paguneman ieu ku kecap pananya anu merenah!\nAsep: \"... urang kudu ngajaga kabersihan sakola?\"\nDeni: \"Sabab kabersihan téh penting pikeun kaséhatan.\"",
+        "opsi": [
+          "Saha",
+          "Iraha",
+          "Di mana",
+          "Kunaon"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Kecap lemes tina kecap 'dahar' lamun nyarita ka kolot nyaéta ....",
+        "opsi": [
+          "nginum",
+          "tuang",
+          "nyatu",
+          "nyapék"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikeun kalimah paguneman ieu!\nIbu: \"Dupi anjeun parantos tuang (...)\"\n\nTanda baca anu kudu dipaké di ahir kalimah nyaéta ....",
+        "opsi": [
+          "titik (.)",
+          "tanda koma (,)",
+          "tanda tanya (?)",
+          "tanda seru (!)"
+        ],
+        "kunci": 2
+      }
+    ]
+  },
+  {
+    "id": "ipas",
+    "nama": "IPAS",
+    "judul": "Ilmu Pengetahuan Alam dan Sosial",
+    "ikon": "🔬",
+    "warna": "#0891b2",
+    "token": "IPAS26",
+    "durasi": 90,
+    "soal": [
+      {
+        "tanya": "Ibu pergi ke pasar untuk membeli sayur dan buah-buahan, lalu membayarnya kepada pedagang menggunakan uang. Berdasarkan peristiwa tersebut, fungsi utama uang dalam kegiatan jual beli adalah sebagai ....",
+        "opsi": [
+          "alat tukar yang sah",
+          "hiasan dompet",
+          "tanda pengenal pembeli",
+          "alat pengukur berat barang"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan ciri-ciri uang kertas berikut!\n• Berwarna dominan biru\n• Terdapat gambar pahlawan nasional Ir. H. Djuanda Kartawidjaja\n• Terdapat angka 50.000 pada bagian sudutnya\n\nNilai nominal mata uang rupiah tersebut adalah ....",
+        "opsi": [
+          "lima ribu rupiah",
+          "sepuluh ribu rupiah",
+          "dua puluh ribu rupiah",
+          "lima puluh ribu rupiah"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Menyisihkan sebagian uang saku atau penghasilan untuk disimpan dan digunakan pada masa yang akan datang disebut ....",
+        "opsi": [
+          "menabung",
+          "berbelanja",
+          "meminjam",
+          "berutang"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Kebutuhan manusia terbagi menjadi kebutuhan pokok dan keinginan. Berikut ini yang termasuk contoh kebutuhan pokok yang harus dipenuhi terlebih dahulu adalah ....",
+        "opsi": [
+          "makan makanan bergizi dan minum air bersih",
+          "membeli mainan robot terbaru",
+          "membeli tiket nonton bioskop",
+          "membeli sepatu roda berwarna cerah"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Sikap hemat sangat bermanfaat bagi masa depan kita. Contoh perilaku hemat dalam kehidupan sehari-hari di sekolah adalah ....",
+        "opsi": [
+          "jajan semua makanan yang ada di kantin",
+          "membeli alat tulis baru meskipun yang lama masih bagus",
+          "membawa bekal makanan dan air minum dari rumah",
+          "membuang kertas buku tulis yang masih kosong"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Setiap negara memiliki mata uang resmi masing-masing. Mata uang resmi yang digunakan di negara Indonesia adalah ....",
+        "opsi": [
+          "Ringgit",
+          "Dolar",
+          "Yen",
+          "Rupiah"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Budi ingin mengetahui letak gunung, sungai, dan batas wilayah di Provinsi Jawa Barat melalui sebuah gambar pada bidang datar. Fungsi utama peta yang digunakan Budi adalah untuk ....",
+        "opsi": [
+          "menggambarkan permukaan bumi pada bidang datar dengan skala tertentu",
+          "menghitung jumlah penduduk di suatu daerah secara langsung",
+          "mengetahui cuaca dan suhu udara di dalam ruangan",
+          "mengganti fungsi kompas saat berjalan di malam hari"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Pada peta konvensional yang menggunakan orientasi arah mata angin umum, arah utara selalu ditunjukkan mengarah ke bagian ....",
+        "opsi": [
+          "bawah peta",
+          "atas peta",
+          "kiri peta",
+          "kanan peta"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Wilayah administrasi pemerintahan di Indonesia tersusun secara bertingkat. Wilayah administrasi yang berada tepat satu tingkat di bawah provinsi adalah ....",
+        "opsi": [
+          "kecamatan",
+          "kelurahan atau desa",
+          "kabupaten atau kota",
+          "rukun warga (RW)"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Saat melakukan perjalanan wisata bersama keluarga, ayah menggunakan peta digital untuk mencari alamat tujuan. Perangkat yang tepat digunakan ayah untuk membuka peta digital tersebut adalah ....",
+        "opsi": [
+          "kalkulator dan jam tangan analog",
+          "telepon pintar (smartphone) atau tablet yang terhubung internet",
+          "buku atlas cetak dan penggaris",
+          "televisi tabung dan radio"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Es batu yang diletakkan di atas meja lama-kelamaan akan berubah menjadi air. Perubahan wujud benda padat menjadi cair disebut ....",
+        "opsi": [
+          "membeku",
+          "menguap",
+          "mencair",
+          "menyublim"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Ibu memasukkan air sirup ke dalam plastik, lalu menyimpannya di dalam freezer kulkas. Setelah beberapa jam, air sirup tersebut menjadi keras. Perubahan wujud benda cair menjadi padat tersebut dinamakan ....",
+        "opsi": [
+          "mengembun",
+          "mencair",
+          "mengkristal",
+          "membeku"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Di toko alat tulis, Rani membeli sebuah buku gambar seharga Rp6.500,00 dan satu kotak pensil warna seharga Rp14.500,00. Jumlah uang yang harus dibayarkan Rani adalah ....",
+        "opsi": [
+          "Rp20.000,00",
+          "Rp21.000,00",
+          "Rp22.000,00",
+          "Rp25.000,00"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Andi membeli sebungkus roti seharga Rp8.500,00. Ia membayar menggunakan selembar uang Rp20.000,00. Uang kembalian yang diterima Andi adalah ....",
+        "opsi": [
+          "Rp10.500,00",
+          "Rp11.500,00",
+          "Rp12.500,00",
+          "Rp13.500,00"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Siti diberi uang saku oleh ayahnya sebesar Rp15.000,00. Di kantin, Siti membeli semangkuk soto seharga Rp7.000,00 dan segelas es jeruk seharga Rp3.500,00. Sisa uang saku Siti sekarang adalah ....",
+        "opsi": [
+          "Rp3.500,00",
+          "Rp4.000,00",
+          "Rp4.500,00",
+          "Rp5.500,00"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Setiap hari Senin, Dito mendapat uang saku mingguan sebesar Rp25.000,00 dari ibunya. Agar Dito dapat membeli tas sekolah baru di akhir semester tanpa meminta uang tambahan, cara mengelola uang yang paling bijak adalah ....",
+        "opsi": [
+          "menyisihkan sebagian uang saku untuk ditabung setiap hari dan membatasi jajan",
+          "menghabiskan seluruh uang saku pada hari Senin dan Selasa",
+          "meminjam uang teman setiap kali ingin membeli mainan",
+          "membeli makanan ringan dalam jumlah banyak untuk dibagikan"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Pada awal semester, pensil dan penghapus milik Lala sudah habis, sedangkan di toko buku juga tersedia gantungan kunci karakter yang lucu. Uang Lala hanya cukup untuk membeli salah satunya. Pengeluaran yang harus didahulukan Lala adalah ....",
+        "opsi": [
+          "membeli gantungan kunci karena bentuknya lucu",
+          "membeli pensil dan penghapus karena merupakan kebutuhan belajar",
+          "menyimpan uangnya dan tidak membeli keduanya",
+          "membeli gantungan kunci dulu lalu meminjam pensil teman"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Ibu ingin membeli 1 liter minyak goreng merek \"Sehat\". Di Toko Maju, harga 1 liter minyak goreng tersebut adalah Rp18.500,00. Di Toko Jaya, minyak goreng dengan merek dan ukuran yang sama dijual dengan harga Rp16.800,00. Pilihan belanja yang lebih hemat bagi ibu adalah ....",
+        "opsi": [
+          "membeli di Toko Jaya karena lebih hemat Rp1.700,00",
+          "membeli di Toko Maju karena selisihnya lebih mahal Rp1.700,00",
+          "membeli di Toko Jaya karena lebih hemat Rp2.700,00",
+          "membeli di kedua toko sekaligus agar mendapat bonus"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan keterangan posisi tempat berikut!\n• Taman Kota berada di sebelah utara SD Nusantara.\n• Pasar Tradisional berada di sebelah timur SD Nusantara.\n\nJika Riko berada di SD Nusantara dan ingin pergi menuju Pasar Tradisional, arah perjalanan yang harus ditempuh Riko adalah ke arah ....",
+        "opsi": [
+          "utara",
+          "selatan",
+          "timur",
+          "barat"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Pada sebuah peta, terdapat gambar segitiga berwarna merah yang menandakan gunung berapi dan garis biru berkelok-kelok yang menandakan sungai. Keterangan arti dari simbol-simbol tersebut dijelaskan pada bagian peta yang disebut ....",
+        "opsi": [
+          "judul peta",
+          "skala peta",
+          "legenda",
+          "garis tepi"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Diketahui skala pada sebuah peta adalah 1 : 200.000. Jika jarak antara Kecamatan A dan Kecamatan B pada peta tersebut adalah 4 cm, maka jarak sebenarnya antara kedua kecamatan tersebut adalah ....",
+        "opsi": [
+          "2 km",
+          "4 km",
+          "8 km",
+          "80 km"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Untuk mengenali letak kabupaten tempat tinggal kita di dalam peta Provinsi Jawa Barat, informasi penting pada peta yang perlu kita perhatikan adalah ....",
+        "opsi": [
+          "warna sampul buku atlas dan tahun terbitnya",
+          "garis batas administrasi wilayah kabupaten/kota dan nama ibukota kabupaten",
+          "daftar harga tiket pesawat menuju provinsi lain",
+          "gambar flora dan fauna khas benua lain"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Keluarga Pak Hendra akan berlibur ke luar kota menggunakan mobil. Di tengah perjalanan, jalan utama ditutup karena ada perbaikan sehingga mereka membutuhkan informasi rute alternatif tercepat secara langsung. Alat yang paling sesuai digunakan Pak Hendra adalah ....",
+        "opsi": [
+          "kompas saku",
+          "peta dinding sekolah",
+          "aplikasi navigasi peta digital",
+          "globe atau bola dunia"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Kabupaten Majalengka merupakan salah satu wilayah yang terletak di Provinsi Jawa Barat. Pernyataan yang tepat mengenai hubungan antara wilayah kabupaten/kota dengan provinsi adalah ....",
+        "opsi": [
+          "provinsi merupakan bagian kecil dari wilayah kabupaten",
+          "gabungan dari beberapa wilayah kabupaten dan kota membentuk satu wilayah provinsi",
+          "kabupaten memiliki wilayah yang lebih luas daripada provinsi",
+          "kabupaten dan provinsi tidak memiliki hubungan pemerintahan"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Ibu merebus air di dalam panci hingga mendidih. Setelah beberapa lama dibiarkan mendidih di atas kompor yang menyala, volume air di dalam panci berkurang. Perubahan wujud yang terjadi pada peristiwa tersebut adalah ....",
+        "opsi": [
+          "menguap (cair menjadi gas)",
+          "mengembun (gas menjadi cair)",
+          "menyublim (padat menjadi gas)",
+          "membeku (cair menjadi padat)"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Bayu menuangkan air es yang sangat dingin ke dalam gelas kaca. Beberapa menit kemudian, bagian luar dinding gelas tersebut menjadi basah dan muncul titik-titik air. Peristiwa tersebut terjadi karena proses ....",
+        "opsi": [
+          "air es merembes keluar menembus pori-pori kaca gelas",
+          "uap air di udara sekitar gelas mendingin dan berubah menjadi titik-titik air (mengembun)",
+          "es di dalam gelas menguap melalui mulut gelas",
+          "kaca gelas mencair karena suhu yang terlalu dingin"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Ibu meletakkan beberapa butir kapur barus di dalam lemari pakaian agar pakaian tetap harum dan terhindar dari jamur. Setelah satu bulan, kapur barus tersebut mengecil dan habis tanpa meninggalkan bekas cairan. Perubahan wujud yang terjadi pada kapur barus adalah ....",
+        "opsi": [
+          "mencair",
+          "mengembun",
+          "menyublim",
+          "mengkristal"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Saat ibu memasak sayur dan menutup panci dengan tutup panci yang dingin, uap panas dari sayur naik dan menyentuh bagian dalam tutup panci. Ketika tutup panci dibuka, terdapat banyak tetesan air yang menempel. Perubahan wujud yang terjadi pada uap tersebut adalah ....",
+        "opsi": [
+          "menguap",
+          "membeku",
+          "menyublim",
+          "mengembun"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Mentega yang padat akan berubah menjadi cairan kuning ketika diletakkan di atas wajan yang dipanaskan di atas kompor. Penyebab utama terjadinya perubahan wujud pada mentega tersebut adalah ....",
+        "opsi": [
+          "mentega melepaskan kalor (panas) ke udara sekitar",
+          "mentega menerima kalor (panas) dari wajan yang dipanaskan",
+          "mentega bereaksi dengan udara dingin di dapur",
+          "tekanan udara di atas wajan berkurang secara drastis"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Peristiwa perubahan wujud benda dari cair menjadi padat disebut membeku. Contoh peristiwa membeku dalam kehidupan sehari-hari adalah ....",
+        "opsi": [
+          "baju basah yang dijemur di bawah terik matahari menjadi kering",
+          "pembuatan agar-agar yang didinginkan hingga mengeras",
+          "es krim yang meleleh saat dipegang terlalu lama",
+          "embun pagi yang menempel pada daun tanaman"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perbedaan yang paling tepat antara peristiwa mencair dan menguap adalah ....",
+        "opsi": [
+          "mencair adalah perubahan wujud padat menjadi cair, sedangkan menguap adalah perubahan wujud cair menjadi gas",
+          "mencair membutuhkan pendinginan, sedangkan menguap membutuhkan pemanasan",
+          "mencair terjadi pada benda gas, sedangkan menguap terjadi pada benda padat",
+          "mencair melepaskan panas, sedangkan menguap tidak memerlukan panas"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Edo membawa dua potong es batu yang ukurannya sama. Es batu pertama diletakkan di ruang ber-AC yang sejuk, sedangkan es batu kedua diletakkan di halaman rumah yang terkena sinar matahari langsung. Es batu kedua jauh lebih cepat habis berubah menjadi air karena ....",
+        "opsi": [
+          "ruang ber-AC memiliki suhu yang lebih panas daripada halaman rumah",
+          "es batu di ruang ber-AC tidak dapat menyerap panas sama sekali",
+          "es batu di halaman terkena tiupan angin yang membekukan",
+          "sinar matahari memberikan energi panas lebih banyak sehingga mempercepat proses pencairan"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Perhatikan daftar kebutuhan dan keinginan Dani beserta harganya berikut!\n1. Buku tulis sekolah (Kebutuhan) = Rp12.000,00\n2. Pulpen dan pensil (Kebutuhan) = Rp8.000,00\n3. Mainan mobil-mobilan (Keinginan) = Rp25.000,00\n4. Stiker karakter (Keinginan) = Rp5.000,00\n5. Kaos kaki sekolah (Kebutuhan) = Rp10.000,00\n\nDani memiliki uang sebesar Rp30.000,00. Agar uangnya cukup dan sesuai dengan skala prioritas kebutuhan, barang yang sebaiknya dibeli Dani adalah ....",
+        "opsi": [
+          "mainan mobil-mobilan dan stiker karakter",
+          "pulpen dan pensil, stiker karakter, serta mainan mobil-mobilan",
+          "buku tulis sekolah dan mainan mobil-mobilan",
+          "buku tulis sekolah, pulpen dan pensil, serta kaos kaki sekolah"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Nara ingin membeli sebuah tas sekolah seharga Rp95.000,00 menggunakan uang tabungannya sendiri. Saat ini, Nara sudah memiliki tabungan awal sebesar Rp35.000,00. Jika setiap minggu Nara menabung secara rutin sebesar Rp15.000,00, waktu yang diperlukan Nara untuk mencapai target harga tas tersebut adalah ....",
+        "opsi": [
+          "3 minggu",
+          "4 minggu",
+          "5 minggu",
+          "6 minggu"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan posisi tiga lokasi berikut pada denah atau peta!\n• Kantor Pos berada tepat di sebelah utara Alun-alun Kota.\n• Stasiun Kereta Api berada tepat di sebelah timur Alun-alun Kota.\n\nJika Sinta berdiri di Kantor Pos dan melihat ke arah Stasiun Kereta Api, maka letak Stasiun Kereta Api berada di arah ... dari Kantor Pos.",
+        "svg": "<svg width=\"280\" height=\"150\" viewBox=\"0 0 280 150\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"264\" height=\"134\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n          <text x=\"24\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">U ↑</text>\n          <rect x=\"65\" y=\"18\" width=\"85\" height=\"32\" rx=\"6\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"1.5\"/>\n          <text x=\"107\" y=\"38\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#7c2d12\">Kantor Pos</text>\n          <rect x=\"65\" y=\"82\" width=\"85\" height=\"44\" rx=\"6\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n          <text x=\"107\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#14532d\">Alun-alun Kota</text>\n          <rect x=\"172\" y=\"82\" width=\"88\" height=\"44\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/>\n          <text x=\"216\" y=\"101\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0c4a6e\">Stasiun</text>\n          <text x=\"216\" y=\"115\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0c4a6e\">Kereta Api</text>\n          <line x1=\"150\" y1=\"45\" x2=\"188\" y2=\"80\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n        </svg>",
+        "opsi": [
+          "barat daya",
+          "barat laut",
+          "timur laut",
+          "tenggara"
+        ],
+        "kunci": 3
+      }
+    ]
+  },
+  {
+    "id": "matematika",
+    "nama": "Matematika",
+    "judul": "Matematika Kelas IV",
+    "ikon": "📐",
+    "warna": "#4f46e5",
+    "token": "MTK26",
+    "durasi": 90,
+    "soal": [
+      {
+        "tanya": "Toko Buku Cerdas memiliki persediaan 685 buku tulis. Hari ini toko tersebut mendapat kiriman tambahan sebanyak 250 buku, lalu berhasil menjual 415 buku kepada siswa. Banyak buku tulis yang ada di toko sekarang adalah ....",
+        "opsi": [
+          "520 buku",
+          "530 buku",
+          "620 buku",
+          "935 buku"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Ibu guru ingin membagikan 36 pensil dan 48 buku gambar kepada beberapa kelompok siswa secara merata. Jumlah kelompok terbanyak yang dapat menerima bagian pensil dan buku gambar yang sama banyak adalah ....",
+        "opsi": [
+          "6 kelompok",
+          "8 kelompok",
+          "12 kelompok",
+          "24 kelompok"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Di antara pecahan-pecahan berikut, pecahan yang senilai dengan 3/4 adalah ....",
+        "opsi": [
+          "6/12",
+          "8/12",
+          "9/12",
+          "9/16"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Perhatikan dua gambar lingkaran daerah yang diarsir di bawah ini!\n• Gambar A: Lingkaran dibagi 4 bagian sama besar, 2 bagian diarsir (2/4).\n• Gambar B: Lingkaran dibagi 8 bagian sama besar, 4 bagian diarsir (4/8).\n\nBerdasarkan keterangan gambar tersebut, nilai pecahan senilai yang ditunjukkan oleh daerah arsiran Gambar A dan Gambar B adalah ....",
+        "svg": "<svg width=\"320\" height=\"140\" viewBox=\"0 0 320 140\" xmlns=\"http://www.w3.org/2000/svg\">\n          <g transform=\"translate(80,75)\">\n            <text x=\"0\" y=\"-58\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\">Gambar A (2/4)</text>\n            <path d=\"M0,0 L0,-45 A45,45 0 0,0 -45,0 Z\" fill=\"#3b82f6\"/>\n            <path d=\"M0,0 L-45,0 A45,45 0 0,0 0,45 Z\" fill=\"#3b82f6\"/>\n            <path d=\"M0,0 L0,-45 A45,45 0 0,1 45,0 Z\" fill=\"#e2e8f0\"/>\n            <path d=\"M0,0 L45,0 A45,45 0 0,1 0,45 Z\" fill=\"#e2e8f0\"/>\n            <circle cx=\"0\" cy=\"0\" r=\"45\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n            <line x1=\"-45\" y1=\"0\" x2=\"45\" y2=\"0\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n            <line x1=\"0\" y1=\"-45\" x2=\"0\" y2=\"45\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          </g>\n          <g transform=\"translate(240,75)\">\n            <text x=\"0\" y=\"-58\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\">Gambar B (4/8)</text>\n            <path d=\"M0,0 L0,-45 A45,45 0 0,0 0,45 Z\" fill=\"#3b82f6\"/>\n            <path d=\"M0,0 L0,-45 A45,45 0 0,1 0,45 Z\" fill=\"#e2e8f0\"/>\n            <circle cx=\"0\" cy=\"0\" r=\"45\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n            <line x1=\"-45\" y1=\"0\" x2=\"45\" y2=\"0\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n            <line x1=\"0\" y1=\"-45\" x2=\"0\" y2=\"45\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n            <line x1=\"-31.8\" y1=\"-31.8\" x2=\"31.8\" y2=\"31.8\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n            <line x1=\"-31.8\" y1=\"31.8\" x2=\"31.8\" y2=\"-31.8\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          </g>\n        </svg>",
+        "opsi": [
+          "1/4 = 2/8",
+          "3/4 = 6/8",
+          "2/4 = 3/8",
+          "2/4 = 4/8"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Tanda pembanding yang tepat untuk mengisi titik-titik pada 1/5 .... 1/3 adalah ....",
+        "opsi": [
+          ">",
+          "=",
+          "≥",
+          "<"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Perhatikan pecahan-pecahan acak berikut : 5/8, 2/8, 7/8, 3/8.\nUrutan pecahan dari yang terkecil hingga terbesar adalah ....",
+        "opsi": [
+          "7/8, 5/8, 3/8, 2/8",
+          "2/8, 5/8, 3/8, 7/8",
+          "3/8, 2/8, 5/8, 7/8",
+          "2/8, 3/8, 5/8, 7/8"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Pada angka desimal 24,75 digit angka 7 menempati nilai tempat ....",
+        "opsi": [
+          "puluhan",
+          "persepuluhan",
+          "satuan",
+          "perseratusan"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Tiga buah tali memiliki panjang berturut-turut : Tali A = 2,45 meter, Tali B = 2,5 meter, dan Tali C = 2,38 meter.\nPernyataan perbandingan berikut yang BENAR adalah ....",
+        "opsi": [
+          "Tali A lebih panjang dari Tali B",
+          "Tali B lebih panjang dari Tali A dan Tali C",
+          "Tali C adalah tali yang paling panjang",
+          "Tali A lebih pendek dari Tali C"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan gambar arsiran daerah persepuluhan di bawah ini! (Terdapat 10 kotak sama besar, 6 kotak diarsir hijau dan 4 kotak putih).\n\nBerdasarkan gambar arsiran daerah persepuluhan di atas, bentuk desimal persepuluh yang diwakilinya adalah ....",
+        "svg": "<svg width=\"310\" height=\"50\" viewBox=\"0 0 310 50\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"5\" y=\"10\" width=\"30\" height=\"30\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"35\" y=\"10\" width=\"30\" height=\"30\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"65\" y=\"10\" width=\"30\" height=\"30\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"95\" y=\"10\" width=\"30\" height=\"30\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"125\" y=\"10\" width=\"30\" height=\"30\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"155\" y=\"10\" width=\"30\" height=\"30\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"185\" y=\"10\" width=\"30\" height=\"30\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"215\" y=\"10\" width=\"30\" height=\"30\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"245\" y=\"10\" width=\"30\" height=\"30\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"275\" y=\"10\" width=\"30\" height=\"30\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n        </svg>",
+        "opsi": [
+          "6,0",
+          "0,6",
+          "0,4",
+          "0,06"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Bentuk pecahan biasa yang paling tepat dari lambang desimal 0,8 adalah ....",
+        "opsi": [
+          "8/100",
+          "8/10",
+          "1/8",
+          "8/1"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Diberikan deretan bilangan desimal: 0,7; 0,2; 0,9; 0,4.\nUrutan bilangan desimal dari yang terbesar ke terkecil adalah ....",
+        "opsi": [
+          "0,2; 0,4; 0,7; 0,9",
+          "0,9; 0,4; 0,7; 0,2",
+          "0,7; 0,9; 0,4; 0,2",
+          "0,9; 0,7; 0,4; 0,2"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Ibu membeli tepung terigu sebanyak 45/100 kg untuk membuat kue. Bentuk desimal perseratusan dari berat tepung yang dibeli Ibu adalah ... kg.",
+        "opsi": [
+          "45,0",
+          "4,5",
+          "0,45",
+          "0,045"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Bentuk desimal dari pecahan biasa 75/100 adalah ....",
+        "opsi": [
+          "0,075",
+          "0,75",
+          "7,5",
+          "75,0"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Bentuk pecahan biasa yang paling sederhana dari bilangan desimal perseratusan 0,25 adalah ....",
+        "opsi": [
+          "25/100",
+          "2/5",
+          "1/4",
+          "1/2"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Nilai desimal 0,65 jika dikonversikan ke dalam bentuk persen (%) adalah ....",
+        "opsi": [
+          "650%",
+          "65%",
+          "6,5%",
+          "0,65%"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Sebuah toko pakaian memberikan diskon sebesar 40% untuk baju kaos. Besaran persentase diskon tersebut jika dinyatakan dalam bentuk desimal perseratusan setara dengan ....",
+        "opsi": [
+          "0,004",
+          "0,04",
+          "0,40",
+          "4,00"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Andi memiliki data tabungan: Tabungan A bernilai 35% dan Tabungan B bernilai 0,4. Jika dibandingkan, penyelesaian terbaik untuk menentukan perbandingan nilai kedua tabungan tersebut adalah ....",
+        "opsi": [
+          "Tabungan A (35%) > Tabungan B (0,4)",
+          "Tabungan A (35%) < Tabungan B (0,4)",
+          "Tabungan A (35%) = Tabungan B (0,4)",
+          "Tidak dapat dibandingkan"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Arti dari simbol persentase 25% jika diubah menjadi bentuk pecahan perseratus adalah ....",
+        "opsi": [
+          "25/10",
+          "100/25",
+          "25/100",
+          "2,5/100"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Suatu bangun datar segiempat memiliki sifat-sifat: mempunyai 4 sisi yang sama panjang, sudut-sudut yang berhadapan sama besar (tetapi bukan sudut siku-siku), dan kedua diagonalnya saling tegak lurus membagi dua sama panjang. Bangun datar tersebut adalah ....",
+        "opsi": [
+          "Persegi panjang",
+          "Trapesium",
+          "Layang-layang",
+          "Belah ketupat"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Perhatikan gambar segitiga berikut!\nBerdasarkan sifat panjang sisi (dua sisi sama panjang 6 cm dan sisi miring 8,5 cm) serta besar sudutnya (memiliki satu sudut siku-siku), jenis segitiga tersebut adalah ....",
+        "svg": "<svg width=\"220\" height=\"150\" viewBox=\"0 0 220 150\" xmlns=\"http://www.w3.org/2000/svg\">\n          <polygon points=\"40,20 40,120 140,120\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n          <rect x=\"40\" y=\"102\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <text x=\"18\" y=\"75\" font-size=\"12\" font-weight=\"bold\">6 cm</text>\n          <text x=\"90\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">6 cm</text>\n          <text x=\"105\" y=\"65\" font-size=\"12\" font-weight=\"bold\">8.5 cm</text>\n        </svg>",
+        "opsi": [
+          "Segitiga Sama Sisi",
+          "Segitiga Tumpul Sembarang",
+          "Segitiga Lancip Sama Kaki",
+          "Segitiga Siku-siku Sama Kaki"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Perhatikan gambar beberapa bangun datar di bawah ini!\n(1) Segi lima beraturan\n(2) Trapesium sama kaki\n(3) Segi enam beraturan\n(4) Segitiga sembarang\n\nBerdasarkan gambar di atas, kelompok bangun yang termasuk segi banyak beraturan ditunjukkan oleh nomor ....",
+        "svg": "<svg width=\"340\" height=\"110\" viewBox=\"0 0 340 110\" xmlns=\"http://www.w3.org/2000/svg\">\n          <g transform=\"translate(45,60)\">\n            <text x=\"0\" y=\"-42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">(1)</text>\n            <polygon points=\"0,-32 30,-10 19,26 -19,26 -30,-10\" fill=\"#d8b4fe\" stroke=\"#9333ea\" stroke-width=\"2\"/>\n          </g>\n          <g transform=\"translate(130,60)\">\n            <text x=\"0\" y=\"-42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">(2)</text>\n            <polygon points=\"-18,-22 18,-22 30,26 -30,26\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"2\"/>\n          </g>\n          <g transform=\"translate(215,60)\">\n            <text x=\"0\" y=\"-42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">(3)</text>\n            <polygon points=\"0,-32 28,-16 28,16 0,32 -28,16 -28,-16\" fill=\"#99f6e4\" stroke=\"#0d9488\" stroke-width=\"2\"/>\n          </g>\n          <g transform=\"translate(295,60)\">\n            <text x=\"0\" y=\"-42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">(4)</text>\n            <polygon points=\"-10,-28 32,20 -32,26\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/>\n          </g>\n        </svg>",
+        "opsi": [
+          "(1) dan (2)",
+          "(2) dan (4)",
+          "(3) dan (4)",
+          "(1) dan (3)"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Sebuah bangun datar memiliki ciri-ciri: mempunyai 4 sisi, sisi-sisi yang berhadapan sejajar dan sama panjang, sudut-sudut yang berhadapan sama besar, serta tidak memiliki simetri lipat. Bangun datar tersebut adalah ....",
+        "opsi": [
+          "Jajargenjang",
+          "Trapesium Sama Kaki",
+          "Persegi",
+          "Layang-layang"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan gambar penyusunan dua segitiga siku-siku di bawah ini!\nJika dua segitiga siku-siku yang kongruen dihimpitkan pada sisi miringnya, bangun datar baru yang terbentuk adalah ....",
+        "svg": "<svg width=\"200\" height=\"120\" viewBox=\"0 0 200 120\" xmlns=\"http://www.w3.org/2000/svg\">\n          <polygon points=\"20,20 20,100 180,100\" fill=\"#fef08a\" stroke=\"#475569\" stroke-width=\"2\"/>\n          <polygon points=\"20,20 180,20 180,100\" fill=\"#fed7aa\" stroke=\"#475569\" stroke-width=\"2\"/>\n          <line x1=\"20\" y1=\"20\" x2=\"180\" y2=\"100\" stroke=\"#1e293b\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/>\n        </svg>",
+        "opsi": [
+          "Persegi Panjang",
+          "Trapesium",
+          "Jajargenjang",
+          "Segitiga Sama Sisi"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan gambar jajargenjang ABCD berikut!\nJika jajargenjang ABCD dipotong tepat pada garis diagonal AC, maka dua bangun datar penyusun yang dihasilkan adalah ....",
+        "svg": "<svg width=\"220\" height=\"120\" viewBox=\"0 0 220 120\" xmlns=\"http://www.w3.org/2000/svg\">\n          <polygon points=\"55,25 195,25 165,95 25,95\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n          <line x1=\"25\" y1=\"95\" x2=\"195\" y2=\"25\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/>\n          <text x=\"15\" y=\"108\" font-size=\"12\" font-weight=\"bold\">A</text>\n          <text x=\"168\" y=\"108\" font-size=\"12\" font-weight=\"bold\">B</text>\n          <text x=\"198\" y=\"20\" font-size=\"12\" font-weight=\"bold\">C</text>\n          <text x=\"50\" y=\"20\" font-size=\"12\" font-weight=\"bold\">D</text>\n        </svg>",
+        "opsi": [
+          "Dua persegi panjang",
+          "Satu segitiga dan satu trapesium",
+          "Dua jajargenjang kecil",
+          "Dua segitiga yang sama dan sebangun"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Apabila 4 buah segitiga sama sisi dengan ukuran yang sama dirangkaikan/disusun secara tepat, komposisi bangun datar gabungan yang dapat dihasilkan adalah ....",
+        "opsi": [
+          "Segitiga Sama Sisi yang lebih besar",
+          "Persegi Panjang",
+          "Lingkaran",
+          "Segi Lima Beraturan"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Dua buah segitiga sama kaki yang identik dapat disusun membentuk sebuah bangun segiempat dengan cara menghimpitkan kedua alasnya. Bangun segiempat yang terbentuk dari susunan tersebut adalah ....",
+        "opsi": [
+          "Belah Ketupat",
+          "Persegi Panjang",
+          "Trapesium Siku-siku",
+          "Jajargenjang"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Sebuah segi lima tidak beraturan (pentagon) dapat diuraikan (didekomposisi) menjadi bangun-bangun datar yang lebih sederhana dengan membuat garis dari satu titik sudut ke titik sudut lainnya. Bangun-bangun sederhana yang terbentuk adalah ....",
+        "opsi": [
+          "3 buah segitiga",
+          "4 buah lingkaran",
+          "2 buah persegi",
+          "2 buah jajargenjang"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan gambar bangun trapesium siku-siku berikut!\nJika trapesium tersebut dipotong tegak lurus dari titik sudut atas ke alasnya, maka trapesium tersebut terurai menjadi dua bangun datar, yaitu ....",
+        "svg": "<svg width=\"220\" height=\"110\" viewBox=\"0 0 220 110\" xmlns=\"http://www.w3.org/2000/svg\">\n          <polygon points=\"25,20 135,20 195,90 25,90\" fill=\"#a7f3d0\" stroke=\"#059669\" stroke-width=\"2\"/>\n          <line x1=\"135\" y1=\"20\" x2=\"135\" y2=\"90\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/>\n        </svg>",
+        "opsi": [
+          "Persegi panjang dan segitiga siku-siku",
+          "Dua buah persegi",
+          "Dua buah segitiga sama kaki",
+          "Jajargenjang dan segitiga"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Budi merancang pola ubin/mosaik berbentuk daerah persegi berukuran 20 cm x 20 cm. Budi memiliki potongan ubin kecil berbentuk segitiga siku-siku dengan panjang alas 10 cm dan tinggi 10 cm. Jumlah potongan ubin segitiga yang dibutuhkan Budi agar menutup tepat seluruh permukaan ubin persegi adalah ....",
+        "opsi": [
+          "4 buah",
+          "6 buah",
+          "8 buah",
+          "10 buah"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Perhatikan gambar bangun segi banyak (heksagon) di bawah ini!\nBerdasarkan gambar segi banyak di atas, banyaknya jumlah sisi dan sudut yang dimiliki berturut-turut adalah ....",
+        "svg": "<svg width=\"140\" height=\"120\" viewBox=\"0 0 140 120\" xmlns=\"http://www.w3.org/2000/svg\">\n          <polygon points=\"70,12 118,38 118,86 70,112 22,86 22,38\" fill=\"#fecdd3\" stroke=\"#e11d48\" stroke-width=\"2\"/>\n        </svg>",
+        "opsi": [
+          "5 sisi dan 5 sudut",
+          "7 sisi dan 7 sudut",
+          "6 sisi dan 6 sudut",
+          "8 sisi dan 8 sudut"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Perhatikan gambar gabungan bangun datar berbentuk rumah berikut!\n(Bagian atap: 1 segitiga kuning; bagian dinding tengah: 1 persegi panjang merah marun dan 1 persegi hijau; bagian dasar bawah: 1 persegi panjang ungu).\n\nHasil penguraian (dekomposisi) bangun gabungan di atas terdiri dari jenis-jenis bangun datar penyusun yaitu ....",
+        "svg": "<svg width=\"160\" height=\"150\" viewBox=\"0 0 160 150\" xmlns=\"http://www.w3.org/2000/svg\">\n          <polygon points=\"60,45 100,12 140,45\" fill=\"#facc15\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n          <rect x=\"20\" y=\"45\" width=\"75\" height=\"45\" fill=\"#9f1239\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n          <rect x=\"95\" y=\"45\" width=\"45\" height=\"45\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n          <rect x=\"20\" y=\"90\" width=\"120\" height=\"50\" fill=\"#7e22ce\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n        </svg>",
+        "opsi": [
+          "1 Segitiga, 2 Persegi Panjang, 1 Persegi",
+          "2 Segitiga, 2 Persegi Panjang",
+          "1 Segitiga dan 3 Persegi",
+          "2 Segitiga dan 2 Persegi Panjang"
+        ],
+        "kunci": 0
+      },
+      {
+        "tanya": "Perhatikan pola gambar objek berikut ini!\n(Lingkaran merah — Segitiga biru — Persegi hijau — Lingkaran merah — Segitiga biru — ?)\n\nBerdasarkan keteraturan pola gambar yang berulang di atas, objek gambar pada tanda tanya (?) berikutnya adalah ....",
+        "svg": "<svg width=\"330\" height=\"65\" viewBox=\"0 0 330 65\" xmlns=\"http://www.w3.org/2000/svg\">\n          <ellipse cx=\"30\" cy=\"32\" rx=\"18\" ry=\"22\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <polygon points=\"85,10 65,54 105,54\" fill=\"#3b82f6\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"122\" y=\"10\" width=\"36\" height=\"44\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <ellipse cx=\"195\" cy=\"32\" rx=\"18\" ry=\"22\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <polygon points=\"250,10 230,54 270,54\" fill=\"#3b82f6\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <text x=\"305\" y=\"42\" font-size=\"26\" font-weight=\"bold\">?</text>\n        </svg>",
+        "opsi": [
+          "Lingkaran",
+          "Persegi",
+          "Segitiga",
+          "Bintang"
+        ],
+        "kunci": 1
+      },
+      {
+        "tanya": "Perhatikan susunan pola kelereng bertingkat di bawah ini!\n• Suku 1 = 1 kelereng\n• Suku 2 = 3 kelereng (1 + 2)\n• Suku 3 = 6 kelereng (1 + 2 + 3)\n• Suku 4 = ?\n\nJumlah kelereng pada Suku ke-4 sesuai dengan pola di atas adalah ....",
+        "svg": "<svg width=\"330\" height=\"95\" viewBox=\"0 0 330 95\" xmlns=\"http://www.w3.org/2000/svg\">\n          <text x=\"35\" y=\"15\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\">Suku 1</text>\n          <circle cx=\"35\" cy=\"65\" r=\"9\" fill=\"#ef4444\"/>\n          <text x=\"110\" y=\"15\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\">Suku 2</text>\n          <circle cx=\"110\" cy=\"45\" r=\"9\" fill=\"#ef4444\"/>\n          <circle cx=\"98\" cy=\"68\" r=\"9\" fill=\"#ef4444\"/>\n          <circle cx=\"122\" cy=\"68\" r=\"9\" fill=\"#ef4444\"/>\n          <text x=\"200\" y=\"15\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\">Suku 3</text>\n          <circle cx=\"200\" cy=\"32\" r=\"8\" fill=\"#ef4444\"/>\n          <circle cx=\"190\" cy=\"52\" r=\"8\" fill=\"#ef4444\"/>\n          <circle cx=\"210\" cy=\"52\" r=\"8\" fill=\"#ef4444\"/>\n          <circle cx=\"180\" cy=\"72\" r=\"8\" fill=\"#ef4444\"/>\n          <circle cx=\"200\" cy=\"72\" r=\"8\" fill=\"#ef4444\"/>\n          <circle cx=\"220\" cy=\"72\" r=\"8\" fill=\"#ef4444\"/>\n          <text x=\"290\" y=\"15\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\">Suku 4</text>\n          <text x=\"290\" y=\"65\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"bold\">?</text>\n        </svg>",
+        "opsi": [
+          "8 kelereng",
+          "9 kelereng",
+          "10 kelereng",
+          "12 kelereng"
+        ],
+        "kunci": 2
+      },
+      {
+        "tanya": "Perhatikan barisan pola bilangan membesar berikut:\n12, 17, 22, ..., 32, ...\n\nDua suku bilangan yang hilang untuk melengkapi barisan pola tersebut adalah ....",
+        "opsi": [
+          "25 dan 37",
+          "27 dan 35",
+          "26 dan 38",
+          "27 dan 37"
+        ],
+        "kunci": 3
+      },
+      {
+        "tanya": "Seorang siswa menabung di celengan setiap hari dengan aturan bertambah tetap. Pada hari ke-1 ia menabung Rp 2.000, hari ke-2 Rp 2.500, hari ke-3 Rp 3.000, dan seterusnya. Besar uang yang ditabung siswa tersebut pada hari ke-7 (suku ke-7) adalah ....",
+        "opsi": [
+          "Rp4.500",
+          "Rp5.000",
+          "Rp5.500",
+          "Rp6.000"
+        ],
+        "kunci": 1
+      }
+    ]
+  }
+];
+
+  let siswa = { nama: "", kelas: "", absen: "" };
+  let riwayatSelesai = {}; // Menyimpan nilai mapel yang sudah selesai di browser
+  let mapelDipilih = null;
+  let mapelAktif = null;
+  let indeksSoal = 0;
+  let jawabanSiswa = [];
+  let sisaDetik = 0;
+  let intervalTimer = null;
+  let skorFinal = 0, jumlahBenar = 0, jumlahSalah = 0;
+
+  // Cek sesi tersimpan jika halaman di-refresh
+  window.onload = () => {
+    const savedUser = localStorage.getItem("lms_asas_siswa");
+    const savedDone = localStorage.getItem("lms_asas_selesai");
+    if (savedDone) riwayatSelesai = JSON.parse(savedDone);
+    if (savedUser) {
+      siswa = JSON.parse(savedUser);
+      tampilkanDashboard();
+    }
+  };
+
+  function masukPortal() {
+    const nama = document.getElementById("login-nama").value.trim();
+    const kelas = document.getElementById("login-kelas").value.trim();
+    const absen = document.getElementById("login-absen").value.trim();
+
+    if (!nama || !kelas || !absen) {
+      alert("Harap lengkapi Nama Lengkap, Kelas, dan Nomor Absen!");
+      return;
+    }
+
+    siswa = { nama, kelas, absen };
+    localStorage.setItem("lms_asas_siswa", JSON.stringify(siswa));
+    tampilkanDashboard();
+  }
+
+  function logoutSiswa() {
+    if (confirm("Keluar dari akun siswa ini?")) {
+      localStorage.removeItem("lms_asas_siswa");
+      location.reload();
+    }
+  }
+
+  function tampilkanDashboard() {
+    document.getElementById("view-login").classList.add("hidden");
+    document.getElementById("view-exam").classList.add("hidden");
+    document.getElementById("view-result").classList.add("hidden");
+    document.getElementById("view-dashboard").classList.remove("hidden");
+
+    document.getElementById("nav-user-box").classList.remove("hidden");
+    document.getElementById("nav-user-text").innerText = `${siswa.nama} (${siswa.kelas} | Absen ${siswa.absen})`;
+    document.getElementById("dash-sapaan").innerText = `Halo, ${siswa.nama}!`;
+
+    renderKartuMapel();
+  }
+
+  function renderKartuMapel() {
+    const grid = document.getElementById("mapel-grid");
+    grid.innerHTML = "";
+
+    BANK_MAPEL.forEach(mapel => {
+      const sudahSelesai = riwayatSelesai[mapel.id] !== undefined;
+      const card = document.createElement("div");
+      card.className = "mapel-card";
+
+      const badgeStatus = sudahSelesai
+        ? `<span class="status-pill pill-done">✅ Selesai (Nilai: ${riwayatSelesai[mapel.id]})</span>`
+        : `<span class="status-pill pill-pending">⏳ Belum Dikerjakan</span>`;
+
+      const tombolAksi = sudahSelesai
+        ? `<button class="btn btn-outline btn-full" onclick="bukaModalToken('${mapel.id}')">Kerjakan Ulang (Butuh Token)</button>`
+        : `<button class="btn btn-full" style="background:${mapel.warna}" onclick="bukaModalToken('${mapel.id}')">Kerjakan Ujian &rarr;</button>`;
+
+      card.innerHTML = `
+        <div>
+          <div class="mapel-banner" style="background:${mapel.warna}">
+            <div class="mapel-icon">${mapel.ikon}</div>
+            <div>
+              <div style="font-weight:800; font-size:18px;">${mapel.nama}</div>
+              <div style="font-size:12px; opacity:0.9;">${mapel.judul}</div>
+            </div>
+          </div>
+          <div class="mapel-body">
+            ${badgeStatus}
+            <div class="mapel-meta">
+              <span>📝 ${mapel.soal.length} Soal PG</span>
+              <span>⏱️ ${mapel.durasi} Menit</span>
+            </div>
+          </div>
+        </div>
+        <div class="mapel-footer">
+          ${tombolAksi}
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function bukaModalToken(idMapel) {
+    mapelDipilih = BANK_MAPEL.find(m => m.id === idMapel);
+    document.getElementById("modal-mapel-title").innerText = `Token Ujian — ${mapelDipilih.nama}`;
+    document.getElementById("input-token").value = "";
+    document.getElementById("token-error").classList.add("hidden");
+    document.getElementById("modal-token").classList.remove("hidden");
+    document.getElementById("input-token").focus();
+  }
+
+  function tutupModalToken() {
+    document.getElementById("modal-token").classList.add("hidden");
+    mapelDipilih = null;
+  }
+
+  function verifikasiToken() {
+    const input = document.getElementById("input-token").value.trim().toUpperCase();
+    if (input === mapelDipilih.token.toUpperCase()) {
+      const targetMapel = mapelDipilih;
+      tutupModalToken();
+      mulaiUjianMapel(targetMapel);
+    } else {
+      document.getElementById("token-error").classList.remove("hidden");
+    }
+  }
+
+  function mulaiUjianMapel(mapel) {
+    mapelAktif = mapel;
+    indeksSoal = 0;
+    jawabanSiswa = new Array(mapelAktif.soal.length).fill(null);
+    sisaDetik = mapelAktif.durasi * 60;
+
+    document.getElementById("view-dashboard").classList.add("hidden");
+    document.getElementById("view-exam").classList.remove("hidden");
+    document.getElementById("exam-mapel-badge").innerText = mapelAktif.nama;
+    document.getElementById("exam-peserta-info").innerText = `${siswa.nama} — Kelas ${siswa.kelas} (Absen ${siswa.absen})`;
+
+    buatNavigasiNomor();
+    tampilkanSoal();
+    mulaiTimer();
+  }
+
+  function mulaiTimer() {
+    clearInterval(intervalTimer);
+    intervalTimer = setInterval(() => {
+      sisaDetik--;
+      let menit = Math.floor(sisaDetik / 60);
+      let detik = sisaDetik % 60;
+      document.getElementById("timer-box").innerText =
+        String(menit).padStart(2, '0') + ":" + String(detik).padStart(2, '0');
+
+      if (sisaDetik <= 0) {
+        clearInterval(intervalTimer);
+        alert("Waktu ujian telah habis! Jawaban Anda akan otomatis dikirim.");
+        selesaikanUjian();
+      }
+    }, 1000);
+  }
+
+  function buatNavigasiNomor() {
+    const grid = document.getElementById("grid-nomor");
+    grid.innerHTML = "";
+    mapelAktif.soal.forEach((_, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "num-btn" + (idx === indeksSoal ? " active" : "");
+      btn.innerText = idx + 1;
+      btn.onclick = () => { indeksSoal = idx; tampilkanSoal(); };
+      grid.appendChild(btn);
+    });
+  }
+
+  function updateNavigasiNomor() {
+    const btns = document.querySelectorAll(".num-btn");
+    btns.forEach((btn, idx) => {
+      btn.className = "num-btn";
+      if (jawabanSiswa[idx] !== null) btn.classList.add("answered");
+      if (idx === indeksSoal) btn.classList.add("active");
+    });
+  }
+
+  function tampilkanSoal() {
+    const soal = mapelAktif.soal[indeksSoal];
+    document.getElementById("soal-counter").innerText = `Soal ${indeksSoal + 1} dari ${mapelAktif.soal.length}`;
+    document.getElementById("soal-teks").innerText = soal.tanya;
+
+    const gambarBox = document.getElementById("soal-gambar-box");
+    if (soal.svg) {
+      gambarBox.innerHTML = soal.svg;
+      gambarBox.classList.remove("hidden");
+    } else {
+      gambarBox.innerHTML = "";
+      gambarBox.classList.add("hidden");
+    }
+
+    const huruf = ["A", "B", "C", "D"];
+    const opsiContainer = document.getElementById("opsi-container");
+    opsiContainer.innerHTML = "";
+
+    soal.opsi.forEach((teksOpsi, idxOpsi) => {
+      const div = document.createElement("div");
+      div.className = "option-item" + (jawabanSiswa[indeksSoal] === idxOpsi ? " selected" : "");
+      div.onclick = () => pilihJawaban(idxOpsi);
+      div.innerHTML = `
+        <div class="option-letter">${huruf[idxOpsi]}</div>
+        <div>${teksOpsi}</div>
+      `;
+      opsiContainer.appendChild(div);
+    });
+
+    document.getElementById("btn-prev").disabled = (indeksSoal === 0);
+    if (indeksSoal === mapelAktif.soal.length - 1) {
+      document.getElementById("btn-next").classList.add("hidden");
+      document.getElementById("btn-finish").classList.remove("hidden");
+    } else {
+      document.getElementById("btn-next").classList.remove("hidden");
+      document.getElementById("btn-finish").classList.add("hidden");
+    }
+
+    updateNavigasiNomor();
+  }
+
+  function pilihJawaban(idxOpsi) {
+    jawabanSiswa[indeksSoal] = idxOpsi;
+    tampilkanSoal();
+  }
+
+  function gantiSoal(arah) {
+    indeksSoal += arah;
+    tampilkanSoal();
+  }
+
+  function konfirmasiSelesai() {
+    const belumDijawab = jawabanSiswa.filter(j => j === null).length;
+    let pesan = "Apakah Anda yakin ingin mengakhiri ujian dan mengirim nilai?";
+    if (belumDijawab > 0) {
+      pesan = `Masih ada ${belumDijawab} soal yang belum dijawab. Tetap selesaikan ujian?`;
+    }
+    if (confirm(pesan)) {
+      selesaikanUjian();
+    }
+  }
+
+  function selesaikanUjian() {
+    clearInterval(intervalTimer);
+    jumlahBenar = 0;
+    mapelAktif.soal.forEach((soal, idx) => {
+      if (jawabanSiswa[idx] === soal.kunci) jumlahBenar++;
+    });
+    jumlahSalah = mapelAktif.soal.length - jumlahBenar;
+    skorFinal = Math.round((jumlahBenar / mapelAktif.soal.length) * 100);
+
+    // Simpan status selesai
+    riwayatSelesai[mapelAktif.id] = skorFinal;
+    localStorage.setItem("lms_asas_selesai", JSON.stringify(riwayatSelesai));
+
+    document.getElementById("view-exam").classList.add("hidden");
+    document.getElementById("view-result").classList.remove("hidden");
+
+    document.getElementById("res-mapel-badge").innerText = `HASIL UJIAN — ${mapelAktif.nama}`;
+    document.getElementById("res-identitas").innerText = `${siswa.nama} — Kelas ${siswa.kelas} (Absen ${siswa.absen})`;
+    document.getElementById("res-nilai").innerText = skorFinal;
+    document.getElementById("res-benar").innerText = jumlahBenar;
+    document.getElementById("res-salah").innerText = jumlahSalah;
+
+    kirimDataKeGuru();
+  }
+
+  function kirimDataKeGuru() {
+    const statusBox = document.getElementById("status-kirim");
+    const btnRetry = document.getElementById("btn-retry");
+    statusBox.className = "status-msg status-loading";
+    statusBox.innerText = "Sedang mengirim nilai ke Google Sheets guru...";
+    btnRetry.classList.add("hidden");
+
+    const namaLengkapDenganAbsen = `${siswa.nama} (Absen ${siswa.absen})`;
+
+    const formData = new FormData();
+    formData.append("Mapel", mapelAktif.nama);
+    
+    formData.append("Nama", namaLengkapDenganAbsen);
+    formData.append("Nama ", namaLengkapDenganAbsen);
+    formData.append("nama", namaLengkapDenganAbsen);
+    formData.append("NAMA", namaLengkapDenganAbsen);
+    formData.append("Nama Siswa", namaLengkapDenganAbsen);
+    formData.append("Nama Siswa ", namaLengkapDenganAbsen);
+    formData.append("nama siswa", namaLengkapDenganAbsen);
+    formData.append("NAMA SISWA", namaLengkapDenganAbsen);
+
+    formData.append("Kelas", siswa.kelas);
+    formData.append("Kelas ", siswa.kelas);
+    formData.append("kelas", siswa.kelas);
+    formData.append("KELAS", siswa.kelas);
+
+    formData.append("Nilai", skorFinal);
+    formData.append("Nilai ", skorFinal);
+    formData.append("nilai", skorFinal);
+    formData.append("NILAI", skorFinal);
+
+    formData.append("Benar", jumlahBenar);
+    formData.append("Benar ", jumlahBenar);
+    formData.append("benar", jumlahBenar);
+    formData.append("BENAR", jumlahBenar);
+
+    formData.append("Salah", jumlahSalah);
+    formData.append("Salah ", jumlahSalah);
+    formData.append("salah", jumlahSalah);
+    formData.append("SALAH", jumlahSalah);
+
+    fetch(SCRIPT_URL, { method: "POST", body: formData })
+      .then(response => response.json())
+      .then(data => {
+        if (data.result === "success") {
+          statusBox.className = "status-msg status-ok";
+          statusBox.innerText = `Berhasil! Nilai ${mapelAktif.nama} telah tersimpan di rekap guru.`;
+        } else {
+          throw new Error(data.error || "Gagal menyimpan data");
+        }
+      })
+      .catch(error => {
+        statusBox.className = "status-msg status-err";
+        statusBox.innerText = "Gagal mengirim nilai. Pastikan internet aktif lalu klik tombol di bawah.";
+        btnRetry.classList.remove("hidden");
+      });
+  }
+
+  function kembaliKeDashboard() {
+    tampilkanDashboard();
+  }
+</script>
+</body>
+</html>
